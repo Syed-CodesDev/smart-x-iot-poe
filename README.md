@@ -33,4 +33,12 @@ SmartX-MicroGrid/
 ├── docker-compose.yml
 └── README.md
 ```
+---
+
+## 2. Prerequisites
+
+- [.NET 10 SDK](https://dotnet.microsoft.com/download)
+- A modern browser (Chrome/Edge/Firefox) — the frontend needs no `npm install`
+- Optional: [Docker Desktop](https://www.docker.com/products/docker-desktop/) if you prefer the containerised route
+- Optional: [Git](https://git-scm.com/) for cloning / committing
 
