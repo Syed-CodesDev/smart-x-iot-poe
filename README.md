@@ -1,52 +1,70 @@
 # Smart-X: Micro-Grid Clean Energy & Telemetry Orchestrator
 
 **PROG7312 — Part 1 Portfolio of Evidence — Task 2 (Implementation)**
-Student: XRon (ST10443021) — BCAD0701
+Student: ST10443021 — BCAD0701
 
 A South African off-grid **Micro-Grid & Load-Shedding Ingestion Engine** built on the Smart-X
 brief: hybrid inverters, solar arrays and lithium battery banks publish continuous telemetry
 (bus-bar voltage, wattage draw, battery state-of-charge, breaker states) into a .NET 10 Minimal
-API gateway visualised through an **Interactive Power Flow & Vector Anomaly Radar** dashboard.
+API gateway, visualised through an **Interactive Power Flow & Vector Anomaly Radar** dashboard.
 
 ---
 
-## 1. Architecture
+## 1. Solution Structure
 
-| Layer | Technology |
-|---|---|
-| Backend API | ASP.NET Core 10 Minimal API (C#) |
-| Frontend | React 18 (via CDN, no build step) + SVG radar visualisation |
-| Data structures | `TelemetryPacket<T>` generics, `InverterLoad` operator overloading, jagged arrays, custom `TelemetryRingBuffer<T>` collection, recursive tree validator |
-| Containerisation | Docker + docker-compose |
+This is a two-project solution:
+
+| # | Project | Role | Technology |
+|---|---|---|---|
+| 1 | `PROG7312_PART1_ST10443021` | Backend Web API | ASP.NET Core 10 Minimal API (C#) |
+| 2 | `frontend-smartx` | Frontend client | React 18 + Vite |
 
 ```
-SmartX-MicroGrid/
-├── backend/SmartX.Api/
+PROG7312_PART1_ST10443021/                        (solution root)
+├── PROG7312_PART1_ST10443021.sln
+├── PROG7312_PART1_ST10443021/                     Backend Web API project
 │   ├── Models/            TelemetryPacket<T>, InverterLoad, SensorProfile, DeploymentNode
 │   ├── Collections/       TelemetryRingBuffer<T> (custom circular buffer)
 │   ├── Services/          DeploymentTreeValidator (recursion), TelemetryBatchProcessor (jagged arrays), FileUploadService (encrypted uploads)
+│   ├── wwwroot/uploads/   Encrypted sensor attachment storage
 │   ├── Program.cs         Minimal API endpoint wiring
-│   └── SmartX.Api.csproj
-├── frontend/
-│   └── index.html         React dashboard (3-pillar landing, sensor registration, radar, uploads)
+│   ├── appsettings.json
+│   └── PROG7312_PART1_ST10443021.csproj
+├── frontend-smartx/                                React / Vite frontend project
+│   ├── src/
+│   │   ├── components/    DashboardHeader, PillarStrip, RadarPanel, VectorRadar,
+│   │   │                  AdvancedMechanicsPanel, SensorRegistrationForm,
+│   │   │                  FileUploadCard, SensorList
+│   │   ├── hooks/         usePolling.js
+│   │   ├── api.js         Backend API base URL
+│   │   ├── App.jsx        Dashboard composition + state/API wiring
+│   │   ├── main.jsx       React entry point
+│   │   └── styles.css
+│   ├── index.html          Vite HTML entry
+│   ├── package.json
+│   └── vite.config.js
 ├── Dockerfile
 ├── docker-compose.yml
+├── REFERENCES.md
 └── README.md
 ```
+
 ---
 
 ## 2. Prerequisites
 
 - [.NET 10 SDK](https://dotnet.microsoft.com/download)
-- A modern browser (Chrome/Edge/Firefox) — the frontend needs no `npm install`
-- Optional: [Docker Desktop](https://www.docker.com/products/docker-desktop/) if you prefer the containerised route
+- [Node.js 18+](https://nodejs.org/) and npm, for the `frontend-smartx` Vite project
+- Optional: [Docker Desktop](https://www.docker.com/products/docker-desktop/) if you prefer the containerised route for the backend
 - Optional: [Git](https://git-scm.com/) for cloning / committing
+- Optional: Visual Studio 2022 / VS Code, if you'd rather open `PROG7312_PART1_ST10443021.sln` than use the CLI
+
 ---
 
-## 3. Restore & Run — Backend API
+## 3. Restore & Run — Backend API (`PROG7312_PART1_ST10443021`)
 
 ```bash
-cd backend/SmartX.Api
+cd PROG7312_PART1_ST10443021
 dotnet restore
 dotnet build
 dotnet run
@@ -58,6 +76,8 @@ directly, which is also the fastest way to seed mock telemetry without the front
 
 ### Run with Docker instead
 
+From the solution root:
+
 ```bash
 docker compose up --build
 ```
@@ -67,19 +87,28 @@ This builds the API image from the `Dockerfile` and publishes it on port `5080`,
 
 ---
 
-## 4. Run the Client (Frontend)
-
-The dashboard is a single static file with no build step:
+## 4. Restore & Run — Frontend (`frontend-smartx`)
 
 ```bash
-cd frontend
-# any static file server works, e.g.:
-python3 -m http.server 5500
+cd frontend-smartx
+npm install
+npm run dev
 ```
 
-Then open **http://localhost:5500** in your browser. The dashboard talks to the API at
-`http://localhost:5080` (see the `API` constant near the top of `index.html` — change it if you
-run the backend on a different port/host).
+Vite serves the dashboard at **http://localhost:5500** (fixed in `vite.config.js`) and talks to
+the backend API at `http://localhost:5080` (see the `API` constant in `src/api.js` — change it if
+you run the backend on a different port/host).
+
+To produce a static production build:
+
+```bash
+npm run build      # outputs to frontend-smartx/dist
+npm run preview    # serve the production build locally
+```
+
+> Make sure the backend API is running first (Section 3) — the dashboard's `fetch()` calls will
+> fail silently (empty panels) until `PROG7312_PART1_ST10443021` is reachable on port 5080.
+
 ---
 
 ## 5. What to Try First
@@ -96,13 +125,8 @@ run the backend on a different port/host).
    - *Run recursive tree validation* → `GET /api/deployment/seed` + `POST /api/deployment/validate`
    - *Aggregate phase loads* → `GET /api/power/aggregate` (operator `+`, `-`, `>` demo)
 5. Register a sensor node and attach a deployment photo/log file — it is AES-encrypted on disk
-   under `backend/SmartX.Api/wwwroot/uploads/`.
+   under `PROG7312_PART1_ST10443021/wwwroot/uploads/`.
 
-
-
-> If you open `index.html` directly via `file://`, some browsers block the `fetch()` calls to
-> `localhost:5080` due to CORS/mixed-content rules — serving it over `http://localhost:5500` (as
-> above) avoids that.
 ---
 
 ## 6. Key Endpoints
@@ -121,28 +145,31 @@ run the backend on a different port/host).
 | GET | `/api/deployment/seed` | Sample nested deployment tree |
 | GET | `/api/power/aggregate` | `InverterLoad` operator overloading demo |
 | GET | `/api/radar` | Live feed for the Vector Anomaly Radar |
+
 ---
 
 ## 7. Where Each Rubric Requirement Lives
 
-- **Generics (`TelemetryPacket<T>`)** → `Models/TelemetryPacket.cs`
-- **Operator overloading (`+`, `-`, `>`, `==`)** → `Models/InverterLoad.cs`
-- **Jagged/multi-dimensional arrays → `List<T>`** → `Services/TelemetryBatchProcessor.cs`
-- **Recursion** → `Services/DeploymentTreeValidator.cs`
-- **Custom collection alongside `List<T>`** → `Collections/TelemetryRingBuffer.cs`
-- **Media/log upload with encryption** → `Services/FileUploadService.cs`
-- **Dynamic engagement feature** → `frontend/index.html` (`VectorRadar` component + streak counter)
-- **3-pillar startup interface** → `GET /api/pillars` + the pillar strip in the frontend
+- **Generics (`TelemetryPacket<T>`)** → `PROG7312_PART1_ST10443021/Models/TelemetryPacket.cs`
+- **Operator overloading (`+`, `-`, `>`, `==`)** → `PROG7312_PART1_ST10443021/Models/InverterLoad.cs`
+- **Jagged/multi-dimensional arrays → `List<T>`** → `PROG7312_PART1_ST10443021/Services/TelemetryBatchProcessor.cs`
+- **Recursion** → `PROG7312_PART1_ST10443021/Services/DeploymentTreeValidator.cs`
+- **Custom collection alongside `List<T>`** → `PROG7312_PART1_ST10443021/Collections/TelemetryRingBuffer.cs`
+- **Media/log upload with encryption** → `PROG7312_PART1_ST10443021/Services/FileUploadService.cs`
+- **Dynamic engagement feature** → `frontend-smartx/src/components/VectorRadar.jsx` + the streak counter in `frontend-smartx/src/App.jsx`
+- **3-pillar startup interface** → `GET /api/pillars` + `frontend-smartx/src/components/PillarStrip.jsx`
+
 ---
 
 ## 8. Version Control
 
-This project is tracked on GitHub with incremental, message-per-change commits (20+ commits)
-covering: project scaffolding → models → collections → services → API endpoints → frontend →
-Docker → documentation. Suggested commit sequence if reproducing history:
+This project is tracked on GitHub as the `PROG7312_PART1_ST10443021` repository, with
+incremental, message-per-change commits (20+ per project) covering: solution scaffolding →
+backend models → collections → services → API endpoints → frontend project scaffolding →
+components → Docker → documentation. Suggested commit sequence if reproducing history:
 
 ```
-chore: scaffold SmartX.Api project
+chore: scaffold PROG7312_PART1_ST10443021 solution and backend project
 feat: add TelemetryPacket<T> generic model
 feat: add InverterLoad struct with operator overloading
 feat: add SensorProfile and DeploymentNode models
@@ -151,13 +178,15 @@ feat: add DeploymentTreeValidator recursive algorithm
 feat: add TelemetryBatchProcessor jagged-array batching
 feat: add FileUploadService with AES encryption
 feat: wire Minimal API endpoints in Program.cs
-feat: add React dashboard shell and 3-pillar nav
-feat: add Power Flow Vector Anomaly Radar component
-feat: add sensor registration and file upload UI
-feat: add advanced C# mechanics demo panel
-feat: add clean grid streak gamification counter
-chore: add Dockerfile and docker-compose
-docs: add README with setup instructions
+chore: scaffold frontend-smartx Vite React project
+feat: add global dashboard styles and API config
+feat: add DashboardHeader and PillarStrip components
+feat: add VectorRadar and RadarPanel components
+feat: add SensorRegistrationForm and FileUploadCard components
+feat: add AdvancedMechanicsPanel demo component
+feat: add SensorList component and wire App.jsx state
+chore: add Dockerfile and docker-compose for the backend
+docs: add README with setup instructions for both projects
 ...
 ```
 
@@ -167,8 +196,8 @@ docs: add README with setup instructions
 - The final PoE will enable **Pillar 3: Network Topology & Mesh Routing**.
 - Encryption keys are stored alongside ciphertext for PoE demonstration purposes only; a
   production deployment would use a managed secrets store (e.g. Azure Key Vault).
-
 ---
+
 ## 10. References for the Code (IIE Harvard format)
 
 ### Backend architecture and API
