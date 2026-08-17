@@ -65,4 +65,24 @@ docker compose up --build
 This builds the API image from the `Dockerfile` and publishes it on port `5080`, with uploaded
 (encrypted) attachments persisted in the `smartx-uploads` named volume.
 
+---
+
+## 4. Run the Client (Frontend)
+
+The dashboard is a single static file with no build step:
+
+```bash
+cd frontend
+# any static file server works, e.g.:
+python3 -m http.server 5500
+```
+
+Then open **http://localhost:5500** in your browser. The dashboard talks to the API at
+`http://localhost:5080` (see the `API` constant near the top of `index.html` — change it if you
+run the backend on a different port/host).
+
+> If you open `index.html` directly via `file://`, some browsers block the `fetch()` calls to
+> `localhost:5080` due to CORS/mixed-content rules — serving it over `http://localhost:5500` (as
+> above) avoids that.
+
 
