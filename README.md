@@ -199,7 +199,7 @@ docs: add README with setup instructions for both projects
 ---
 
 ## 10. References for the Code (IIE Harvard format)
-
+References tagged in REFERENCES.md File in solution
 ### Backend architecture and API
 
 - Microsoft (2025) Minimal APIs overview. Available at: https://learn.microsoft.com/en-us/aspnet/core/fundamentals/minimal-apis/overview (Accessed: 17 August 2026).
