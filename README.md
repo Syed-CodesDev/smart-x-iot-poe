@@ -103,5 +103,23 @@ run the backend on a different port/host).
 > If you open `index.html` directly via `file://`, some browsers block the `fetch()` calls to
 > `localhost:5080` due to CORS/mixed-content rules — serving it over `http://localhost:5500` (as
 > above) avoids that.
+---
+
+## 6. Key Endpoints
+
+| Method | Route | Purpose |
+|---|---|---|
+| GET | `/api/pillars` | 3-pillar landing menu state |
+| POST | `/api/sensors` | Register a sensor (MAC, location, category) |
+| GET | `/api/sensors` | List registered sensors |
+| POST | `/api/sensors/{id}/upload` | Encrypted multipart file upload |
+| POST | `/api/telemetry` | Ingest one `TelemetryPacket<float\|int\|bool>` |
+| GET | `/api/telemetry/recent` | Snapshot of the ring-buffer collections |
+| POST | `/api/telemetry/batch/seed` | Generate + reduce a jagged-array voltage batch |
+| GET | `/api/telemetry/batch/history` | `List<T>` of committed batch averages |
+| POST | `/api/deployment/validate` | Recursive breaker-capacity validation |
+| GET | `/api/deployment/seed` | Sample nested deployment tree |
+| GET | `/api/power/aggregate` | `InverterLoad` operator overloading demo |
+| GET | `/api/radar` | Live feed for the Vector Anomaly Radar |
 
 
