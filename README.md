@@ -41,4 +41,28 @@ SmartX-MicroGrid/
 - A modern browser (Chrome/Edge/Firefox) — the frontend needs no `npm install`
 - Optional: [Docker Desktop](https://www.docker.com/products/docker-desktop/) if you prefer the containerised route
 - Optional: [Git](https://git-scm.com/) for cloning / committing
+---
+
+## 3. Restore & Run — Backend API
+
+```bash
+cd backend/SmartX.Api
+dotnet restore
+dotnet build
+dotnet run
+```
+
+The API starts on **http://localhost:5080** (configured in `appsettings.json`).
+Swagger UI is available at **http://localhost:5080/swagger** for exploring/testing every endpoint
+directly, which is also the fastest way to seed mock telemetry without the frontend.
+
+### Run with Docker instead
+
+```bash
+docker compose up --build
+```
+
+This builds the API image from the `Dockerfile` and publishes it on port `5080`, with uploaded
+(encrypted) attachments persisted in the `smartx-uploads` named volume.
+
 
