@@ -168,4 +168,35 @@ docs: add README with setup instructions
 - Encryption keys are stored alongside ciphertext for PoE demonstration purposes only; a
   production deployment would use a managed secrets store (e.g. Azure Key Vault).
 
+---
+## 10. References for the Code (IIE Harvard format)
 
+### Backend architecture and API
+
+Microsoft (2025) Minimal APIs overview. Available at: https://learn.microsoft.com/en-us/aspnet/core/fundamentals/minimal-apis/overview (Accessed: 17 August 2026).
+
+Microsoft (2025) Dependency injection in ASP.NET Core. Available at: https://learn.microsoft.com/en-us/aspnet/core/fundamentals/dependency-injection (Accessed: 17 August 2026).
+
+Microsoft (2025) Upload files in ASP.NET Core. Available at: https://learn.microsoft.com/en-us/aspnet/core/mvc/models/file-uploads (Accessed: 17 August 2026).
+
+### C# language mechanics (generics, operators, arrays, collections)
+
+Microsoft (2025) Generics (C# Programming Guide). Available at: https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/types/generics (Accessed: 17 August 2026).
+
+Microsoft (2025) Operator overloading (C# reference). Available at: https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/operators/operator-overloading (Accessed: 17 August 2026).
+
+Microsoft (2025) Arrays (C# Programming Guide). Available at: https://learn.microsoft.com/en-us/dotnet/csharp/programming-guide/arrays/ (Accessed: 17 August 2026).
+
+Microsoft (2025) IEnumerable<T> Interface. Available at: https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 (Accessed: 17 August 2026).
+
+### Encryption
+
+Microsoft (2025) Aes Class (System.Security.Cryptography). Available at: https://learn.microsoft.com/en-us/dotnet/api/system.security.cryptography.aes (Accessed: 17 August 2026).
+
+### Frontend
+
+React (2025) React documentation. Available at: https://react.dev/reference/react (Accessed: 17 August 2026).
+
+### Containerisation
+
+Docker (2025) Dockerfile reference. Available at: https://docs.docker.com/reference/dockerfile/ (Accessed: 17 August 2026).
