@@ -1,122 +1,104 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import heroImg from './assets/hero.png'
-import './App.css'
+import { useState, useEffect, useRef, useCallback } from "react";
+import { API } from "./api.js";
+import { usePolling } from "./hooks/usePolling.js";
 
-function App() {
-  const [count, setCount] = useState(0)
+import DashboardHeader from "./components/DashboardHeader.jsx";
+import PillarStrip from "./components/PillarStrip.jsx";
+import RadarPanel from "./components/RadarPanel.jsx";
+import AdvancedMechanicsPanel from "./components/AdvancedMechanicsPanel.jsx";
+import SensorRegistrationForm from "./components/SensorRegistrationForm.jsx";
+import FileUploadCard from "./components/FileUploadCard.jsx";
+import SensorList from "./components/SensorList.jsx";
 
-  return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+export default function App() {
+    const [pillars, setPillars] = useState([]);
+    const [sensors, setSensors] = useState([]);
+    const [form, setForm] = useState({ deviceMacAddress: "", deploymentLocation: "", category: "Environmental" });
+    const [radar, setRadar] = useState([]);
+    const [streak, setStreak] = useState(0);
+    const [ackedThisTick, setAckedThisTick] = useState({});
+    const [batchResult, setBatchResult] = useState(null);
+    const [validationResult, setValidationResult] = useState(null);
+    const [powerResult, setPowerResult] = useState(null);
+    const [uploadSensorId, setUploadSensorId] = useState("");
+    const fileRef = useRef(null);
 
-      <div className="ticks"></div>
+    useEffect(() => {
+        fetch(`${API}/api/pillars`).then(r => r.json()).then(setPillars).catch(() => { });
+        fetch(`${API}/api/sensors`).then(r => r.json()).then(setSensors).catch(() => { });
+    }, []);
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
+    const pollRadar = useCallback(() => {
+        fetch(`${API}/api/radar`).then(r => r.json()).then(data => {
+            setRadar(data);
+            setAckedThisTick({});
+        }).catch(() => { });
+    }, []);
+    usePolling(pollRadar, 3000);
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+    const registerSensor = async (e) => {
+        e.preventDefault();
+        const res = await fetch(`${API}/api/sensors`, {
+            method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(form)
+        });
+        if (res.ok) {
+            const created = await res.json();
+            setSensors(prev => [...prev, created]);
+            setUploadSensorId(created.sensorId);
+            setForm({ deviceMacAddress: "", deploymentLocation: "", category: "Environmental" });
+        }
+    };
+
+    const uploadAttachment = async () => {
+        if (!fileRef.current.files[0] || !uploadSensorId) return;
+        const fd = new FormData();
+        fd.append("file", fileRef.current.files[0]);
+        await fetch(`${API}/api/sensors/${uploadSensorId}/upload`, { method: "POST", body: fd });
+        alert("Attachment uploaded and encrypted at rest.");
+    };
+
+    const acknowledge = (nodeName) => {
+        if (ackedThisTick[nodeName]) return;
+        setStreak(s => s + 1);
+        setAckedThisTick(prev => ({ ...prev, [nodeName]: true }));
+    };
+
+    const seedBatch = () => fetch(`${API}/api/telemetry/batch/seed`, { method: "POST" }).then(r => r.json()).then(setBatchResult);
+    const validateTree = () => fetch(`${API}/api/deployment/seed`).then(r => r.json())
+        .then(tree => fetch(`${API}/api/deployment/validate`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(tree) }))
+        .then(r => r.json()).then(setValidationResult);
+    const getPowerAggregate = () => fetch(`${API}/api/power/aggregate`).then(r => r.json()).then(setPowerResult);
+
+    return (
+        <>
+            <DashboardHeader streak={streak} />
+            <PillarStrip pillars={pillars} />
+
+            <main>
+                <div>
+                    <RadarPanel radar={radar} ackedThisTick={ackedThisTick} onAcknowledge={acknowledge} />
+                    <AdvancedMechanicsPanel
+                        batchResult={batchResult}
+                        validationResult={validationResult}
+                        powerResult={powerResult}
+                        onSeedBatch={seedBatch}
+                        onValidateTree={validateTree}
+                        onGetPowerAggregate={getPowerAggregate}
+                    />
+                </div>
+
+                <div>
+                    <SensorRegistrationForm form={form} setForm={setForm} onSubmit={registerSensor} />
+                    <FileUploadCard
+                        sensors={sensors}
+                        uploadSensorId={uploadSensorId}
+                        setUploadSensorId={setUploadSensorId}
+                        fileRef={fileRef}
+                        onUpload={uploadAttachment}
+                    />
+                    <SensorList sensors={sensors} />
+                </div>
+            </main>
+        </>
+    );
 }
-
-export default App

@@ -1,0 +1,71 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\user\\source\\repos\\PROG7312_PART1_ST10443021\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{4709A9CF-119D-6D38-B936-234ABE32679A}|frontend-SmartX\\frontend-smartx.esproj|c:\\users\\user\\source\\repos\\prog7312_part1_st10443021\\frontend-smartx\\src\\app.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{4709A9CF-119D-6D38-B936-234ABE32679A}|frontend-SmartX\\frontend-smartx.esproj|solutionrelative:frontend-smartx\\src\\app.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4709A9CF-119D-6D38-B936-234ABE32679A}|frontend-SmartX\\frontend-smartx.esproj|c:\\users\\user\\source\\repos\\prog7312_part1_st10443021\\frontend-smartx\\vite.config.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{4709A9CF-119D-6D38-B936-234ABE32679A}|frontend-SmartX\\frontend-smartx.esproj|solutionrelative:frontend-smartx\\vite.config.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4709A9CF-119D-6D38-B936-234ABE32679A}|frontend-SmartX\\frontend-smartx.esproj|c:\\users\\user\\source\\repos\\prog7312_part1_st10443021\\frontend-smartx\\changelog.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}",
+      "RelativeMoniker": "D:0:0:{4709A9CF-119D-6D38-B936-234ABE32679A}|frontend-SmartX\\frontend-smartx.esproj|solutionrelative:frontend-smartx\\changelog.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "App.jsx",
+              "DocumentMoniker": "C:\\Users\\user\\source\\repos\\PROG7312_PART1_ST10443021\\frontend-smartx\\src\\App.jsx",
+              "RelativeDocumentMoniker": "frontend-smartx\\src\\App.jsx",
+              "ToolTip": "C:\\Users\\user\\source\\repos\\PROG7312_PART1_ST10443021\\frontend-smartx\\src\\App.jsx",
+              "RelativeToolTip": "frontend-smartx\\src\\App.jsx",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABMAAAA5AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003663|",
+              "WhenOpened": "2026-08-17T13:53:06.962Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "vite.config.js",
+              "DocumentMoniker": "C:\\Users\\user\\source\\repos\\PROG7312_PART1_ST10443021\\frontend-smartx\\vite.config.js",
+              "RelativeDocumentMoniker": "frontend-smartx\\vite.config.js",
+              "ToolTip": "C:\\Users\\user\\source\\repos\\PROG7312_PART1_ST10443021\\frontend-smartx\\vite.config.js",
+              "RelativeToolTip": "frontend-smartx\\vite.config.js",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAACAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2026-08-17T11:07:00.098Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "CHANGELOG.md",
+              "DocumentMoniker": "C:\\Users\\user\\source\\repos\\PROG7312_PART1_ST10443021\\frontend-smartx\\CHANGELOG.md",
+              "RelativeDocumentMoniker": "frontend-smartx\\CHANGELOG.md",
+              "ToolTip": "C:\\Users\\user\\source\\repos\\PROG7312_PART1_ST10443021\\frontend-smartx\\CHANGELOG.md",
+              "RelativeToolTip": "frontend-smartx\\CHANGELOG.md",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001818|",
+              "WhenOpened": "2026-08-17T10:51:47.117Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
