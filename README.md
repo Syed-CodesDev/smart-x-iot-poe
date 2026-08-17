@@ -80,6 +80,25 @@ python3 -m http.server 5500
 Then open **http://localhost:5500** in your browser. The dashboard talks to the API at
 `http://localhost:5080` (see the `API` constant near the top of `index.html` — change it if you
 run the backend on a different port/host).
+---
+
+## 5. What to Try First
+
+1. Open the dashboard — the **3-pillar landing strip** shows Pillar 1 (Ingestion & Telemetry)
+   active, Pillars 2 and 3 locked for later PoE parts.
+2. Watch the **Power Flow Vector Anomaly Radar** — it polls `/api/radar` every 3 seconds and
+   pulses red vectors on any node flagged as anomalous, mapped onto the same
+   Substation → Main DB → Inverter Array → MPPT Tracker hierarchy used by the recursive validator.
+3. Click **Acknowledge** on a flagged node to grow your **Clean Grid Streak** counter (the
+   gamification layer described in the Task 1 research report).
+4. Use the **Advanced C# Mechanics** panel to trigger, live, against the real API:
+   - *Seed jagged-array voltage batch* → `POST /api/telemetry/batch/seed`
+   - *Run recursive tree validation* → `GET /api/deployment/seed` + `POST /api/deployment/validate`
+   - *Aggregate phase loads* → `GET /api/power/aggregate` (operator `+`, `-`, `>` demo)
+5. Register a sensor node and attach a deployment photo/log file — it is AES-encrypted on disk
+   under `backend/SmartX.Api/wwwroot/uploads/`.
+
+
 
 > If you open `index.html` directly via `file://`, some browsers block the `fetch()` calls to
 > `localhost:5080` due to CORS/mixed-content rules — serving it over `http://localhost:5500` (as
