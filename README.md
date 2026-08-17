@@ -121,5 +121,17 @@ run the backend on a different port/host).
 | GET | `/api/deployment/seed` | Sample nested deployment tree |
 | GET | `/api/power/aggregate` | `InverterLoad` operator overloading demo |
 | GET | `/api/radar` | Live feed for the Vector Anomaly Radar |
+---
+
+## 7. Where Each Rubric Requirement Lives
+
+- **Generics (`TelemetryPacket<T>`)** → `Models/TelemetryPacket.cs`
+- **Operator overloading (`+`, `-`, `>`, `==`)** → `Models/InverterLoad.cs`
+- **Jagged/multi-dimensional arrays → `List<T>`** → `Services/TelemetryBatchProcessor.cs`
+- **Recursion** → `Services/DeploymentTreeValidator.cs`
+- **Custom collection alongside `List<T>`** → `Collections/TelemetryRingBuffer.cs`
+- **Media/log upload with encryption** → `Services/FileUploadService.cs`
+- **Dynamic engagement feature** → `frontend/index.html` (`VectorRadar` component + streak counter)
+- **3-pillar startup interface** → `GET /api/pillars` + the pillar strip in the frontend
 
 
