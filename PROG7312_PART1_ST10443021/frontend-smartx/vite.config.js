@@ -1,10 +1,15 @@
-import { defineConfig } from 'vite';
-import plugin from '@vitejs/plugin-react';
+import { defineConfig } from "vite";
+import react from "@vitejs/plugin-react";
 
-// https://vitejs.dev/config/
+// Smart-X dashboard dev server. Runs on a fixed port so the README's
+// setup instructions and the backend API's CORS policy stay predictable.
 export default defineConfig({
-    plugins: [plugin()],
+    plugins: [react()],
     server: {
-        port: 64146,
-    }
-})
+        port: 5500,
+        open: false,
+    },
+    preview: {
+        port: 5500,
+    },
+});
