@@ -133,5 +133,39 @@ run the backend on a different port/host).
 - **Media/log upload with encryption** → `Services/FileUploadService.cs`
 - **Dynamic engagement feature** → `frontend/index.html` (`VectorRadar` component + streak counter)
 - **3-pillar startup interface** → `GET /api/pillars` + the pillar strip in the frontend
+---
+
+## 8. Version Control
+
+This project is tracked on GitHub with incremental, message-per-change commits (20+ commits)
+covering: project scaffolding → models → collections → services → API endpoints → frontend →
+Docker → documentation. Suggested commit sequence if reproducing history:
+
+```
+chore: scaffold SmartX.Api project
+feat: add TelemetryPacket<T> generic model
+feat: add InverterLoad struct with operator overloading
+feat: add SensorProfile and DeploymentNode models
+feat: add TelemetryRingBuffer<T> custom collection
+feat: add DeploymentTreeValidator recursive algorithm
+feat: add TelemetryBatchProcessor jagged-array batching
+feat: add FileUploadService with AES encryption
+feat: wire Minimal API endpoints in Program.cs
+feat: add React dashboard shell and 3-pillar nav
+feat: add Power Flow Vector Anomaly Radar component
+feat: add sensor registration and file upload UI
+feat: add advanced C# mechanics demo panel
+feat: add clean grid streak gamification counter
+chore: add Dockerfile and docker-compose
+docs: add README with setup instructions
+...
+```
+
+## 9. Known Scope / Next Parts
+
+- Part 2 will enable **Pillar 2: Real-Time Command Stream & History**.
+- The final PoE will enable **Pillar 3: Network Topology & Mesh Routing**.
+- Encryption keys are stored alongside ciphertext for PoE demonstration purposes only; a
+  production deployment would use a managed secrets store (e.g. Azure Key Vault).
 
 
