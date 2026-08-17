@@ -37,3 +37,4 @@
         public required int CurrentLoadWatts { get; init; }
         public List<DeploymentNode> Children { get; init; } = new();
     }
+}
