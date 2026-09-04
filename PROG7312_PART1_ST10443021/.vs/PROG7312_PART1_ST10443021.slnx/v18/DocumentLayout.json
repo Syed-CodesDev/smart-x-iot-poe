@@ -1,0 +1,571 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\user\\source\\repos\\PROG7312_PART1_ST10443021\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{2D6C7B6F-7E6D-B5FD-D690-BB81073D20E9}|PROG7312_PART1_ST10443021\\PROG7312_PART1_ST10443021.csproj|c:\\users\\user\\source\\repos\\prog7312_part1_st10443021\\prog7312_part1_st10443021\\collections\\telemetryringbuffer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{2D6C7B6F-7E6D-B5FD-D690-BB81073D20E9}|PROG7312_PART1_ST10443021\\PROG7312_PART1_ST10443021.csproj|solutionrelative:prog7312_part1_st10443021\\collections\\telemetryringbuffer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2D6C7B6F-7E6D-B5FD-D690-BB81073D20E9}|PROG7312_PART1_ST10443021\\PROG7312_PART1_ST10443021.csproj|c:\\users\\user\\source\\repos\\prog7312_part1_st10443021\\prog7312_part1_st10443021\\models\\telemetrypacket.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{2D6C7B6F-7E6D-B5FD-D690-BB81073D20E9}|PROG7312_PART1_ST10443021\\PROG7312_PART1_ST10443021.csproj|solutionrelative:prog7312_part1_st10443021\\models\\telemetrypacket.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2D6C7B6F-7E6D-B5FD-D690-BB81073D20E9}|PROG7312_PART1_ST10443021\\PROG7312_PART1_ST10443021.csproj|c:\\users\\user\\source\\repos\\prog7312_part1_st10443021\\prog7312_part1_st10443021\\services\\deploymenttreevalidator.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{2D6C7B6F-7E6D-B5FD-D690-BB81073D20E9}|PROG7312_PART1_ST10443021\\PROG7312_PART1_ST10443021.csproj|solutionrelative:prog7312_part1_st10443021\\services\\deploymenttreevalidator.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2D6C7B6F-7E6D-B5FD-D690-BB81073D20E9}|PROG7312_PART1_ST10443021\\PROG7312_PART1_ST10443021.csproj|c:\\users\\user\\source\\repos\\prog7312_part1_st10443021\\prog7312_part1_st10443021\\services\\telemetrybatchprocessor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{2D6C7B6F-7E6D-B5FD-D690-BB81073D20E9}|PROG7312_PART1_ST10443021\\PROG7312_PART1_ST10443021.csproj|solutionrelative:prog7312_part1_st10443021\\services\\telemetrybatchprocessor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2D6C7B6F-7E6D-B5FD-D690-BB81073D20E9}|PROG7312_PART1_ST10443021\\PROG7312_PART1_ST10443021.csproj|c:\\users\\user\\source\\repos\\prog7312_part1_st10443021\\prog7312_part1_st10443021\\models\\inverterload.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{2D6C7B6F-7E6D-B5FD-D690-BB81073D20E9}|PROG7312_PART1_ST10443021\\PROG7312_PART1_ST10443021.csproj|solutionrelative:prog7312_part1_st10443021\\models\\inverterload.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2D6C7B6F-7E6D-B5FD-D690-BB81073D20E9}|PROG7312_PART1_ST10443021\\PROG7312_PART1_ST10443021.csproj|c:\\users\\user\\source\\repos\\prog7312_part1_st10443021\\prog7312_part1_st10443021\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{2D6C7B6F-7E6D-B5FD-D690-BB81073D20E9}|PROG7312_PART1_ST10443021\\PROG7312_PART1_ST10443021.csproj|solutionrelative:prog7312_part1_st10443021\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4709A9CF-119D-6D38-B936-234ABE32679A}|frontend-SmartX\\frontend-smartx.esproj|c:\\users\\user\\source\\repos\\prog7312_part1_st10443021\\frontend-smartx\\frontend-smartx.esproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
+      "RelativeMoniker": "D:0:0:{4709A9CF-119D-6D38-B936-234ABE32679A}|frontend-SmartX\\frontend-smartx.esproj|solutionrelative:frontend-smartx\\frontend-smartx.esproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2D6C7B6F-7E6D-B5FD-D690-BB81073D20E9}|PROG7312_PART1_ST10443021\\PROG7312_PART1_ST10443021.csproj|c:\\users\\user\\source\\repos\\prog7312_part1_st10443021\\prog7312_part1_st10443021\\models\\sensorprofile.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{2D6C7B6F-7E6D-B5FD-D690-BB81073D20E9}|PROG7312_PART1_ST10443021\\PROG7312_PART1_ST10443021.csproj|solutionrelative:prog7312_part1_st10443021\\models\\sensorprofile.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2D6C7B6F-7E6D-B5FD-D690-BB81073D20E9}|PROG7312_PART1_ST10443021\\PROG7312_PART1_ST10443021.csproj|c:\\users\\user\\source\\repos\\prog7312_part1_st10443021\\prog7312_part1_st10443021\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{2D6C7B6F-7E6D-B5FD-D690-BB81073D20E9}|PROG7312_PART1_ST10443021\\PROG7312_PART1_ST10443021.csproj|solutionrelative:prog7312_part1_st10443021\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2D6C7B6F-7E6D-B5FD-D690-BB81073D20E9}|PROG7312_PART1_ST10443021\\PROG7312_PART1_ST10443021.csproj|c:\\users\\user\\source\\repos\\prog7312_part1_st10443021\\prog7312_part1_st10443021\\services\\fileuploadservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{2D6C7B6F-7E6D-B5FD-D690-BB81073D20E9}|PROG7312_PART1_ST10443021\\PROG7312_PART1_ST10443021.csproj|solutionrelative:prog7312_part1_st10443021\\services\\fileuploadservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4709A9CF-119D-6D38-B936-234ABE32679A}|frontend-SmartX\\frontend-smartx.esproj|c:\\users\\user\\source\\repos\\prog7312_part1_st10443021\\frontend-smartx\\package.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{4709A9CF-119D-6D38-B936-234ABE32679A}|frontend-SmartX\\frontend-smartx.esproj|solutionrelative:frontend-smartx\\package.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4709A9CF-119D-6D38-B936-234ABE32679A}|frontend-SmartX\\frontend-smartx.esproj|c:\\users\\user\\source\\repos\\prog7312_part1_st10443021\\frontend-smartx\\packages.config||{FA3CD31E-987B-443A-9B81-186104E8DAC1}",
+      "RelativeMoniker": "D:0:0:{4709A9CF-119D-6D38-B936-234ABE32679A}|frontend-SmartX\\frontend-smartx.esproj|solutionrelative:frontend-smartx\\packages.config||{FA3CD31E-987B-443A-9B81-186104E8DAC1}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4709A9CF-119D-6D38-B936-234ABE32679A}|frontend-SmartX\\frontend-smartx.esproj|c:\\users\\user\\source\\repos\\prog7312_part1_st10443021\\frontend-smartx\\.gitignore||{3B902123-F8A7-4915-9F01-361F908088D0}",
+      "RelativeMoniker": "D:0:0:{4709A9CF-119D-6D38-B936-234ABE32679A}|frontend-SmartX\\frontend-smartx.esproj|solutionrelative:frontend-smartx\\.gitignore||{3B902123-F8A7-4915-9F01-361F908088D0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4709A9CF-119D-6D38-B936-234ABE32679A}|frontend-SmartX\\frontend-smartx.esproj|c:\\users\\user\\source\\repos\\prog7312_part1_st10443021\\frontend-smartx\\changelog.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}",
+      "RelativeMoniker": "D:0:0:{4709A9CF-119D-6D38-B936-234ABE32679A}|frontend-SmartX\\frontend-smartx.esproj|solutionrelative:frontend-smartx\\changelog.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4709A9CF-119D-6D38-B936-234ABE32679A}|frontend-SmartX\\frontend-smartx.esproj|c:\\users\\user\\source\\repos\\prog7312_part1_st10443021\\frontend-smartx\\src\\components\\vectorradar.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{4709A9CF-119D-6D38-B936-234ABE32679A}|frontend-SmartX\\frontend-smartx.esproj|solutionrelative:frontend-smartx\\src\\components\\vectorradar.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4709A9CF-119D-6D38-B936-234ABE32679A}|frontend-SmartX\\frontend-smartx.esproj|c:\\users\\user\\source\\repos\\prog7312_part1_st10443021\\frontend-smartx\\src\\components\\radarpanel.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{4709A9CF-119D-6D38-B936-234ABE32679A}|frontend-SmartX\\frontend-smartx.esproj|solutionrelative:frontend-smartx\\src\\components\\radarpanel.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4709A9CF-119D-6D38-B936-234ABE32679A}|frontend-SmartX\\frontend-smartx.esproj|c:\\users\\user\\source\\repos\\prog7312_part1_st10443021\\frontend-smartx\\src\\components\\pillarstrip.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{4709A9CF-119D-6D38-B936-234ABE32679A}|frontend-SmartX\\frontend-smartx.esproj|solutionrelative:frontend-smartx\\src\\components\\pillarstrip.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4709A9CF-119D-6D38-B936-234ABE32679A}|frontend-SmartX\\frontend-smartx.esproj|c:\\users\\user\\source\\repos\\prog7312_part1_st10443021\\frontend-smartx\\src\\components\\fileuploadcard.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{4709A9CF-119D-6D38-B936-234ABE32679A}|frontend-SmartX\\frontend-smartx.esproj|solutionrelative:frontend-smartx\\src\\components\\fileuploadcard.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4709A9CF-119D-6D38-B936-234ABE32679A}|frontend-SmartX\\frontend-smartx.esproj|c:\\users\\user\\source\\repos\\prog7312_part1_st10443021\\frontend-smartx\\src\\components\\advancedmechanicspanel.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{4709A9CF-119D-6D38-B936-234ABE32679A}|frontend-SmartX\\frontend-smartx.esproj|solutionrelative:frontend-smartx\\src\\components\\advancedmechanicspanel.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4709A9CF-119D-6D38-B936-234ABE32679A}|frontend-SmartX\\frontend-smartx.esproj|c:\\users\\user\\source\\repos\\prog7312_part1_st10443021\\frontend-smartx\\frontend-smartx.esproj.backup.tmp||{FA3CD31E-987B-443A-9B81-186104E8DAC1}",
+      "RelativeMoniker": "D:0:0:{4709A9CF-119D-6D38-B936-234ABE32679A}|frontend-SmartX\\frontend-smartx.esproj|solutionrelative:frontend-smartx\\frontend-smartx.esproj.backup.tmp||{FA3CD31E-987B-443A-9B81-186104E8DAC1}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4709A9CF-119D-6D38-B936-234ABE32679A}|frontend-SmartX\\frontend-smartx.esproj|c:\\users\\user\\source\\repos\\prog7312_part1_st10443021\\frontend-smartx\\index.html||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{4709A9CF-119D-6D38-B936-234ABE32679A}|frontend-SmartX\\frontend-smartx.esproj|solutionrelative:frontend-smartx\\index.html||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4709A9CF-119D-6D38-B936-234ABE32679A}|frontend-SmartX\\frontend-smartx.esproj|c:\\users\\user\\source\\repos\\prog7312_part1_st10443021\\frontend-smartx\\src\\main.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{4709A9CF-119D-6D38-B936-234ABE32679A}|frontend-SmartX\\frontend-smartx.esproj|solutionrelative:frontend-smartx\\src\\main.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4709A9CF-119D-6D38-B936-234ABE32679A}|frontend-SmartX\\frontend-smartx.esproj|c:\\users\\user\\source\\repos\\prog7312_part1_st10443021\\frontend-smartx\\vite.config.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{4709A9CF-119D-6D38-B936-234ABE32679A}|frontend-SmartX\\frontend-smartx.esproj|solutionrelative:frontend-smartx\\vite.config.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4709A9CF-119D-6D38-B936-234ABE32679A}|frontend-SmartX\\frontend-smartx.esproj|c:\\users\\user\\source\\repos\\prog7312_part1_st10443021\\frontend-smartx\\readme.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}",
+      "RelativeMoniker": "D:0:0:{4709A9CF-119D-6D38-B936-234ABE32679A}|frontend-SmartX\\frontend-smartx.esproj|solutionrelative:frontend-smartx\\readme.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4709A9CF-119D-6D38-B936-234ABE32679A}|frontend-SmartX\\frontend-smartx.esproj|c:\\users\\user\\source\\repos\\prog7312_part1_st10443021\\frontend-smartx\\src\\hooks\\usepolling.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{4709A9CF-119D-6D38-B936-234ABE32679A}|frontend-SmartX\\frontend-smartx.esproj|solutionrelative:frontend-smartx\\src\\hooks\\usepolling.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4709A9CF-119D-6D38-B936-234ABE32679A}|frontend-SmartX\\frontend-smartx.esproj|c:\\users\\user\\source\\repos\\prog7312_part1_st10443021\\frontend-smartx\\src\\api.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{4709A9CF-119D-6D38-B936-234ABE32679A}|frontend-SmartX\\frontend-smartx.esproj|solutionrelative:frontend-smartx\\src\\api.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4709A9CF-119D-6D38-B936-234ABE32679A}|frontend-SmartX\\frontend-smartx.esproj|c:\\users\\user\\source\\repos\\prog7312_part1_st10443021\\frontend-smartx\\src\\assets\\hero.png||{177559E0-D141-11D0-92DF-00A0C9138C45}",
+      "RelativeMoniker": "D:0:0:{4709A9CF-119D-6D38-B936-234ABE32679A}|frontend-SmartX\\frontend-smartx.esproj|solutionrelative:frontend-smartx\\src\\assets\\hero.png||{177559E0-D141-11D0-92DF-00A0C9138C45}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4709A9CF-119D-6D38-B936-234ABE32679A}|frontend-SmartX\\frontend-smartx.esproj|c:\\users\\user\\source\\repos\\prog7312_part1_st10443021\\frontend-smartx\\src\\assets\\vite.svg||{FA3CD31E-987B-443A-9B81-186104E8DAC1}",
+      "RelativeMoniker": "D:0:0:{4709A9CF-119D-6D38-B936-234ABE32679A}|frontend-SmartX\\frontend-smartx.esproj|solutionrelative:frontend-smartx\\src\\assets\\vite.svg||{FA3CD31E-987B-443A-9B81-186104E8DAC1}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4709A9CF-119D-6D38-B936-234ABE32679A}|frontend-SmartX\\frontend-smartx.esproj|c:\\users\\user\\source\\repos\\prog7312_part1_st10443021\\frontend-smartx\\src\\assets\\react.svg||{FA3CD31E-987B-443A-9B81-186104E8DAC1}",
+      "RelativeMoniker": "D:0:0:{4709A9CF-119D-6D38-B936-234ABE32679A}|frontend-SmartX\\frontend-smartx.esproj|solutionrelative:frontend-smartx\\src\\assets\\react.svg||{FA3CD31E-987B-443A-9B81-186104E8DAC1}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4709A9CF-119D-6D38-B936-234ABE32679A}|frontend-SmartX\\frontend-smartx.esproj|c:\\users\\user\\source\\repos\\prog7312_part1_st10443021\\frontend-smartx\\src\\styles.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{4709A9CF-119D-6D38-B936-234ABE32679A}|frontend-SmartX\\frontend-smartx.esproj|solutionrelative:frontend-smartx\\src\\styles.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4709A9CF-119D-6D38-B936-234ABE32679A}|frontend-SmartX\\frontend-smartx.esproj|c:\\users\\user\\source\\repos\\prog7312_part1_st10443021\\frontend-smartx\\src\\app.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{4709A9CF-119D-6D38-B936-234ABE32679A}|frontend-SmartX\\frontend-smartx.esproj|solutionrelative:frontend-smartx\\src\\app.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4709A9CF-119D-6D38-B936-234ABE32679A}|frontend-SmartX\\frontend-smartx.esproj|c:\\users\\user\\source\\repos\\prog7312_part1_st10443021\\frontend-smartx\\src\\components\\sensorregistrationform.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{4709A9CF-119D-6D38-B936-234ABE32679A}|frontend-SmartX\\frontend-smartx.esproj|solutionrelative:frontend-smartx\\src\\components\\sensorregistrationform.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4709A9CF-119D-6D38-B936-234ABE32679A}|frontend-SmartX\\frontend-smartx.esproj|c:\\users\\user\\source\\repos\\prog7312_part1_st10443021\\frontend-smartx\\src\\components\\sensorlist.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{4709A9CF-119D-6D38-B936-234ABE32679A}|frontend-SmartX\\frontend-smartx.esproj|solutionrelative:frontend-smartx\\src\\components\\sensorlist.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4709A9CF-119D-6D38-B936-234ABE32679A}|frontend-SmartX\\frontend-smartx.esproj|c:\\users\\user\\source\\repos\\prog7312_part1_st10443021\\frontend-smartx\\src\\components\\dashboardheader.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{4709A9CF-119D-6D38-B936-234ABE32679A}|frontend-SmartX\\frontend-smartx.esproj|solutionrelative:frontend-smartx\\src\\components\\dashboardheader.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 5,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\user\\source\\repos\\PROG7312_PART1_ST10443021\\PROG7312_PART1_ST10443021\\Program.cs",
+              "RelativeDocumentMoniker": "PROG7312_PART1_ST10443021\\Program.cs",
+              "ToolTip": "C:\\Users\\user\\source\\repos\\PROG7312_PART1_ST10443021\\PROG7312_PART1_ST10443021\\Program.cs",
+              "RelativeToolTip": "PROG7312_PART1_ST10443021\\Program.cs",
+              "ViewState": "AgIAACEAAAAAAAAAAAAAADMAAAAhAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-17T15:44:30.976Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "DeploymentTreeValidator.cs",
+              "DocumentMoniker": "C:\\Users\\user\\source\\repos\\PROG7312_PART1_ST10443021\\PROG7312_PART1_ST10443021\\Services\\DeploymentTreeValidator.cs",
+              "RelativeDocumentMoniker": "PROG7312_PART1_ST10443021\\Services\\DeploymentTreeValidator.cs",
+              "ToolTip": "C:\\Users\\user\\source\\repos\\PROG7312_PART1_ST10443021\\PROG7312_PART1_ST10443021\\Services\\DeploymentTreeValidator.cs",
+              "RelativeToolTip": "PROG7312_PART1_ST10443021\\Services\\DeploymentTreeValidator.cs",
+              "ViewState": "AgIAABgAAAAAAAAAAAAYwDgAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-17T15:29:36.717Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "TelemetryPacket.cs",
+              "DocumentMoniker": "C:\\Users\\user\\source\\repos\\PROG7312_PART1_ST10443021\\PROG7312_PART1_ST10443021\\Models\\TelemetryPacket.cs",
+              "RelativeDocumentMoniker": "PROG7312_PART1_ST10443021\\Models\\TelemetryPacket.cs",
+              "ToolTip": "C:\\Users\\user\\source\\repos\\PROG7312_PART1_ST10443021\\PROG7312_PART1_ST10443021\\Models\\TelemetryPacket.cs",
+              "RelativeToolTip": "PROG7312_PART1_ST10443021\\Models\\TelemetryPacket.cs",
+              "ViewState": "AgIAABAAAAAAAAAAAAAkwB8AAAA+AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-17T15:19:20.208Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "InverterLoad.cs",
+              "DocumentMoniker": "C:\\Users\\user\\source\\repos\\PROG7312_PART1_ST10443021\\PROG7312_PART1_ST10443021\\Models\\InverterLoad.cs",
+              "RelativeDocumentMoniker": "PROG7312_PART1_ST10443021\\Models\\InverterLoad.cs",
+              "ToolTip": "C:\\Users\\user\\source\\repos\\PROG7312_PART1_ST10443021\\PROG7312_PART1_ST10443021\\Models\\InverterLoad.cs",
+              "RelativeToolTip": "PROG7312_PART1_ST10443021\\Models\\InverterLoad.cs",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAAAAkAAABCAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-17T14:47:09.878Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "TelemetryBatchProcessor.cs",
+              "DocumentMoniker": "C:\\Users\\user\\source\\repos\\PROG7312_PART1_ST10443021\\PROG7312_PART1_ST10443021\\Services\\TelemetryBatchProcessor.cs",
+              "RelativeDocumentMoniker": "PROG7312_PART1_ST10443021\\Services\\TelemetryBatchProcessor.cs",
+              "ToolTip": "C:\\Users\\user\\source\\repos\\PROG7312_PART1_ST10443021\\PROG7312_PART1_ST10443021\\Services\\TelemetryBatchProcessor.cs",
+              "RelativeToolTip": "PROG7312_PART1_ST10443021\\Services\\TelemetryBatchProcessor.cs",
+              "ViewState": "AgIAADwAAAAAAAAAAADwv1oAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-17T15:37:30.663Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "TelemetryRingBuffer.cs",
+              "DocumentMoniker": "C:\\Users\\user\\source\\repos\\PROG7312_PART1_ST10443021\\PROG7312_PART1_ST10443021\\Collections\\TelemetryRingBuffer.cs",
+              "RelativeDocumentMoniker": "PROG7312_PART1_ST10443021\\Collections\\TelemetryRingBuffer.cs",
+              "ToolTip": "C:\\Users\\user\\source\\repos\\PROG7312_PART1_ST10443021\\PROG7312_PART1_ST10443021\\Collections\\TelemetryRingBuffer.cs",
+              "RelativeToolTip": "PROG7312_PART1_ST10443021\\Collections\\TelemetryRingBuffer.cs",
+              "ViewState": "AgIAABsAAAAAAAAAAAA7wBQAAAA7AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-17T14:40:52.119Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "frontend-smartx.esproj",
+              "DocumentMoniker": "C:\\Users\\user\\source\\repos\\PROG7312_PART1_ST10443021\\frontend-SmartX\\frontend-smartx.esproj",
+              "RelativeDocumentMoniker": "frontend-SmartX\\frontend-smartx.esproj",
+              "ToolTip": "C:\\Users\\user\\source\\repos\\PROG7312_PART1_ST10443021\\frontend-SmartX\\frontend-smartx.esproj",
+              "RelativeToolTip": "frontend-SmartX\\frontend-smartx.esproj",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAKAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
+              "WhenOpened": "2026-08-17T16:37:01.159Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "FileUploadService.cs",
+              "DocumentMoniker": "C:\\Users\\user\\source\\repos\\PROG7312_PART1_ST10443021\\PROG7312_PART1_ST10443021\\Services\\FileUploadService.cs",
+              "RelativeDocumentMoniker": "PROG7312_PART1_ST10443021\\Services\\FileUploadService.cs",
+              "ToolTip": "C:\\Users\\user\\source\\repos\\PROG7312_PART1_ST10443021\\PROG7312_PART1_ST10443021\\Services\\FileUploadService.cs",
+              "RelativeToolTip": "PROG7312_PART1_ST10443021\\Services\\FileUploadService.cs",
+              "ViewState": "AgIAABYAAAAAAAAAAAAkwD0AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-17T15:34:05.859Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "SensorProfile.cs",
+              "DocumentMoniker": "C:\\Users\\user\\source\\repos\\PROG7312_PART1_ST10443021\\PROG7312_PART1_ST10443021\\Models\\SensorProfile.cs",
+              "RelativeDocumentMoniker": "PROG7312_PART1_ST10443021\\Models\\SensorProfile.cs",
+              "ToolTip": "C:\\Users\\user\\source\\repos\\PROG7312_PART1_ST10443021\\PROG7312_PART1_ST10443021\\Models\\SensorProfile.cs",
+              "RelativeToolTip": "PROG7312_PART1_ST10443021\\Models\\SensorProfile.cs",
+              "ViewState": "AgIAAAsAAAAAAAAAAAD4vxgAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-17T15:18:24.652Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "C:\\Users\\user\\source\\repos\\PROG7312_PART1_ST10443021\\PROG7312_PART1_ST10443021\\appsettings.json",
+              "RelativeDocumentMoniker": "PROG7312_PART1_ST10443021\\appsettings.json",
+              "ToolTip": "C:\\Users\\user\\source\\repos\\PROG7312_PART1_ST10443021\\PROG7312_PART1_ST10443021\\appsettings.json",
+              "RelativeToolTip": "PROG7312_PART1_ST10443021\\appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-08-17T15:42:16.494Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": ".gitignore",
+              "DocumentMoniker": "C:\\Users\\user\\source\\repos\\PROG7312_PART1_ST10443021\\frontend-smartx\\.gitignore",
+              "RelativeDocumentMoniker": "frontend-smartx\\.gitignore",
+              "ToolTip": "C:\\Users\\user\\source\\repos\\PROG7312_PART1_ST10443021\\frontend-smartx\\.gitignore",
+              "RelativeToolTip": "frontend-smartx\\.gitignore",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
+              "WhenOpened": "2026-08-17T14:32:48.346Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "RadarPanel.jsx",
+              "DocumentMoniker": "C:\\Users\\user\\source\\repos\\PROG7312_PART1_ST10443021\\frontend-smartx\\src\\components\\RadarPanel.jsx",
+              "RelativeDocumentMoniker": "frontend-smartx\\src\\components\\RadarPanel.jsx",
+              "ToolTip": "C:\\Users\\user\\source\\repos\\PROG7312_PART1_ST10443021\\frontend-smartx\\src\\components\\RadarPanel.jsx",
+              "RelativeToolTip": "frontend-smartx\\src\\components\\RadarPanel.jsx",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAB4AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003663|",
+              "WhenOpened": "2026-08-17T14:26:30.547Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "PillarStrip.jsx",
+              "DocumentMoniker": "C:\\Users\\user\\source\\repos\\PROG7312_PART1_ST10443021\\frontend-smartx\\src\\components\\PillarStrip.jsx",
+              "RelativeDocumentMoniker": "frontend-smartx\\src\\components\\PillarStrip.jsx",
+              "ToolTip": "C:\\Users\\user\\source\\repos\\PROG7312_PART1_ST10443021\\frontend-smartx\\src\\components\\PillarStrip.jsx",
+              "RelativeToolTip": "frontend-smartx\\src\\components\\PillarStrip.jsx",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003663|",
+              "WhenOpened": "2026-08-17T14:26:02.981Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "FileUploadCard.jsx",
+              "DocumentMoniker": "C:\\Users\\user\\source\\repos\\PROG7312_PART1_ST10443021\\frontend-smartx\\src\\components\\FileUploadCard.jsx",
+              "RelativeDocumentMoniker": "frontend-smartx\\src\\components\\FileUploadCard.jsx",
+              "ToolTip": "C:\\Users\\user\\source\\repos\\PROG7312_PART1_ST10443021\\frontend-smartx\\src\\components\\FileUploadCard.jsx",
+              "RelativeToolTip": "frontend-smartx\\src\\components\\FileUploadCard.jsx",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABEAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003663|",
+              "WhenOpened": "2026-08-17T14:25:34.224Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 33,
+              "Title": "DashboardHeader.jsx",
+              "DocumentMoniker": "C:\\Users\\user\\source\\repos\\PROG7312_PART1_ST10443021\\frontend-smartx\\src\\components\\DashboardHeader.jsx",
+              "RelativeDocumentMoniker": "frontend-smartx\\src\\components\\DashboardHeader.jsx",
+              "ToolTip": "C:\\Users\\user\\source\\repos\\PROG7312_PART1_ST10443021\\frontend-smartx\\src\\components\\DashboardHeader.jsx",
+              "RelativeToolTip": "frontend-smartx\\src\\components\\DashboardHeader.jsx",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003663|",
+              "WhenOpened": "2026-08-17T14:25:04.98Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "package.json",
+              "DocumentMoniker": "C:\\Users\\user\\source\\repos\\PROG7312_PART1_ST10443021\\frontend-smartx\\package.json",
+              "RelativeDocumentMoniker": "frontend-smartx\\package.json",
+              "ToolTip": "C:\\Users\\user\\source\\repos\\PROG7312_PART1_ST10443021\\frontend-smartx\\package.json",
+              "RelativeToolTip": "frontend-smartx\\package.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-08-17T14:14:00.309Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "packages.config",
+              "DocumentMoniker": "C:\\Users\\user\\source\\repos\\PROG7312_PART1_ST10443021\\frontend-smartx\\packages.config",
+              "RelativeDocumentMoniker": "frontend-smartx\\packages.config",
+              "ToolTip": "C:\\Users\\user\\source\\repos\\PROG7312_PART1_ST10443021\\frontend-smartx\\packages.config",
+              "RelativeToolTip": "frontend-smartx\\packages.config",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000601|",
+              "WhenOpened": "2026-08-17T14:14:34.804Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 32,
+              "Title": "SensorList.jsx",
+              "DocumentMoniker": "C:\\Users\\user\\source\\repos\\PROG7312_PART1_ST10443021\\frontend-smartx\\src\\components\\SensorList.jsx",
+              "RelativeDocumentMoniker": "frontend-smartx\\src\\components\\SensorList.jsx",
+              "ToolTip": "C:\\Users\\user\\source\\repos\\PROG7312_PART1_ST10443021\\frontend-smartx\\src\\components\\SensorList.jsx",
+              "RelativeToolTip": "frontend-smartx\\src\\components\\SensorList.jsx",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003663|",
+              "WhenOpened": "2026-08-17T14:26:55.15Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "VectorRadar.jsx",
+              "DocumentMoniker": "C:\\Users\\user\\source\\repos\\PROG7312_PART1_ST10443021\\frontend-smartx\\src\\components\\VectorRadar.jsx",
+              "RelativeDocumentMoniker": "frontend-smartx\\src\\components\\VectorRadar.jsx",
+              "ToolTip": "C:\\Users\\user\\source\\repos\\PROG7312_PART1_ST10443021\\frontend-smartx\\src\\components\\VectorRadar.jsx",
+              "RelativeToolTip": "frontend-smartx\\src\\components\\VectorRadar.jsx",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABkAAACYAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003663|",
+              "WhenOpened": "2026-08-17T14:27:44.088Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "CHANGELOG.md",
+              "DocumentMoniker": "C:\\Users\\user\\source\\repos\\PROG7312_PART1_ST10443021\\frontend-smartx\\CHANGELOG.md",
+              "RelativeDocumentMoniker": "frontend-smartx\\CHANGELOG.md",
+              "ToolTip": "C:\\Users\\user\\source\\repos\\PROG7312_PART1_ST10443021\\frontend-smartx\\CHANGELOG.md",
+              "RelativeToolTip": "frontend-smartx\\CHANGELOG.md",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAMAAAANAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001818|",
+              "WhenOpened": "2026-08-17T10:51:47.117Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 31,
+              "Title": "SensorRegistrationForm.jsx",
+              "DocumentMoniker": "C:\\Users\\user\\source\\repos\\PROG7312_PART1_ST10443021\\frontend-smartx\\src\\components\\SensorRegistrationForm.jsx",
+              "RelativeDocumentMoniker": "frontend-smartx\\src\\components\\SensorRegistrationForm.jsx",
+              "ToolTip": "C:\\Users\\user\\source\\repos\\PROG7312_PART1_ST10443021\\frontend-smartx\\src\\components\\SensorRegistrationForm.jsx",
+              "RelativeToolTip": "frontend-smartx\\src\\components\\SensorRegistrationForm.jsx",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABYAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003663|",
+              "WhenOpened": "2026-08-17T14:27:17.551Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "AdvancedMechanicsPanel.jsx",
+              "DocumentMoniker": "C:\\Users\\user\\source\\repos\\PROG7312_PART1_ST10443021\\frontend-smartx\\src\\components\\AdvancedMechanicsPanel.jsx",
+              "RelativeDocumentMoniker": "frontend-smartx\\src\\components\\AdvancedMechanicsPanel.jsx",
+              "ToolTip": "C:\\Users\\user\\source\\repos\\PROG7312_PART1_ST10443021\\frontend-smartx\\src\\components\\AdvancedMechanicsPanel.jsx",
+              "RelativeToolTip": "frontend-smartx\\src\\components\\AdvancedMechanicsPanel.jsx",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABcAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003663|",
+              "WhenOpened": "2026-08-17T14:24:28.588Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "frontend-smartx.esproj.Backup.tmp",
+              "DocumentMoniker": "C:\\Users\\user\\source\\repos\\PROG7312_PART1_ST10443021\\frontend-smartx\\frontend-smartx.esproj.Backup.tmp",
+              "RelativeDocumentMoniker": "frontend-smartx\\frontend-smartx.esproj.Backup.tmp",
+              "ToolTip": "C:\\Users\\user\\source\\repos\\PROG7312_PART1_ST10443021\\frontend-smartx\\frontend-smartx.esproj.Backup.tmp",
+              "RelativeToolTip": "frontend-smartx\\frontend-smartx.esproj.Backup.tmp",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
+              "WhenOpened": "2026-08-17T14:23:44.839Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 23,
+              "Title": "README.md",
+              "DocumentMoniker": "C:\\Users\\user\\source\\repos\\PROG7312_PART1_ST10443021\\frontend-smartx\\README.md",
+              "RelativeDocumentMoniker": "frontend-smartx\\README.md",
+              "ToolTip": "C:\\Users\\user\\source\\repos\\PROG7312_PART1_ST10443021\\frontend-smartx\\README.md",
+              "RelativeToolTip": "frontend-smartx\\README.md",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001818|",
+              "WhenOpened": "2026-08-17T14:11:54.32Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "index.html",
+              "DocumentMoniker": "C:\\Users\\user\\source\\repos\\PROG7312_PART1_ST10443021\\frontend-smartx\\index.html",
+              "RelativeDocumentMoniker": "frontend-smartx\\index.html",
+              "ToolTip": "C:\\Users\\user\\source\\repos\\PROG7312_PART1_ST10443021\\frontend-smartx\\index.html",
+              "RelativeToolTip": "frontend-smartx\\index.html",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
+              "WhenOpened": "2026-08-17T14:07:42.265Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 29,
+              "Title": "styles.css",
+              "DocumentMoniker": "C:\\Users\\user\\source\\repos\\PROG7312_PART1_ST10443021\\frontend-smartx\\src\\styles.css",
+              "RelativeDocumentMoniker": "frontend-smartx\\src\\styles.css",
+              "ToolTip": "C:\\Users\\user\\source\\repos\\PROG7312_PART1_ST10443021\\frontend-smartx\\src\\styles.css",
+              "RelativeToolTip": "frontend-smartx\\src\\styles.css",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAOMAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2026-08-17T14:02:30.893Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 25,
+              "Title": "api.js",
+              "DocumentMoniker": "C:\\Users\\user\\source\\repos\\PROG7312_PART1_ST10443021\\frontend-smartx\\src\\api.js",
+              "RelativeDocumentMoniker": "frontend-smartx\\src\\api.js",
+              "ToolTip": "C:\\Users\\user\\source\\repos\\PROG7312_PART1_ST10443021\\frontend-smartx\\src\\api.js",
+              "RelativeToolTip": "frontend-smartx\\src\\api.js",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAMAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2026-08-17T14:01:02.803Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 24,
+              "Title": "usePolling.js",
+              "DocumentMoniker": "C:\\Users\\user\\source\\repos\\PROG7312_PART1_ST10443021\\frontend-smartx\\src\\hooks\\usePolling.js",
+              "RelativeDocumentMoniker": "frontend-smartx\\src\\hooks\\usePolling.js",
+              "ToolTip": "C:\\Users\\user\\source\\repos\\PROG7312_PART1_ST10443021\\frontend-smartx\\src\\hooks\\usePolling.js",
+              "RelativeToolTip": "frontend-smartx\\src\\hooks\\usePolling.js",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAAvAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2026-08-17T13:59:29.202Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "main.jsx",
+              "DocumentMoniker": "C:\\Users\\user\\source\\repos\\PROG7312_PART1_ST10443021\\frontend-smartx\\src\\main.jsx",
+              "RelativeDocumentMoniker": "frontend-smartx\\src\\main.jsx",
+              "ToolTip": "C:\\Users\\user\\source\\repos\\PROG7312_PART1_ST10443021\\frontend-smartx\\src\\main.jsx",
+              "RelativeToolTip": "frontend-smartx\\src\\main.jsx",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003663|",
+              "WhenOpened": "2026-08-17T14:01:18.126Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 26,
+              "Title": "hero.png -  [English (United States)] - PNG [343x361, 32 bit, PNG]",
+              "DocumentMoniker": "C:\\Users\\user\\source\\repos\\PROG7312_PART1_ST10443021\\frontend-smartx\\src\\assets\\hero.png",
+              "RelativeDocumentMoniker": "frontend-smartx\\src\\assets\\hero.png",
+              "ToolTip": "C:\\Users\\user\\source\\repos\\PROG7312_PART1_ST10443021\\frontend-smartx\\src\\assets\\hero.png -  [English (United States)] - PNG [343x361, 32 bit, PNG]",
+              "RelativeToolTip": "frontend-smartx\\src\\assets\\hero.png -  [English (United States)] - PNG [343x361, 32 bit, PNG]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001533|",
+              "WhenOpened": "2026-08-17T14:02:50.573Z",
+              "EditorCaption": " -  [English (United States)] - PNG [343x361, 32 bit, PNG]"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 22,
+              "Title": "vite.config.js",
+              "DocumentMoniker": "C:\\Users\\user\\source\\repos\\PROG7312_PART1_ST10443021\\frontend-smartx\\vite.config.js",
+              "RelativeDocumentMoniker": "frontend-smartx\\vite.config.js",
+              "ToolTip": "C:\\Users\\user\\source\\repos\\PROG7312_PART1_ST10443021\\frontend-smartx\\vite.config.js",
+              "RelativeToolTip": "frontend-smartx\\vite.config.js",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAABJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2026-08-17T11:07:00.098Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 28,
+              "Title": "react.svg",
+              "DocumentMoniker": "C:\\Users\\user\\source\\repos\\PROG7312_PART1_ST10443021\\frontend-smartx\\src\\assets\\react.svg",
+              "RelativeDocumentMoniker": "frontend-smartx\\src\\assets\\react.svg",
+              "ToolTip": "C:\\Users\\user\\source\\repos\\PROG7312_PART1_ST10443021\\frontend-smartx\\src\\assets\\react.svg",
+              "RelativeToolTip": "frontend-smartx\\src\\assets\\react.svg",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "00000000-0000-0000-0000-000000000000.000000|iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAQESURBVDhPrZRdbJNVHMZ/b/u26xfUbqPYbd2wIKxsbGDYpk6joISJCuIHRkyMVxpDNBpjQjDRZFfeaFiI3ojGS00MshgvIEQkYyTAnJMs4yPb2Nqt27p17d5\u002B0L7v23O8WDc28JIneXK\u002B/ufJ\u002BZ/znD88SEgplXvnurq6jjc2Nn5UWkdKuRQLgBCCfD5PNpvtPnr06JFoNBpbrXAPurq6hoQQolgs/i9N0xQDAwOir69PnDhx4tdwOLxl5X7rygFAR0fHkba2tkohwdRTiNw1lMwP6DM/Y0z9AcDwhMHOljacTmfIbrfXTE5OXkskEon7BO2tbyr1za1HbuTKKm9N9rLW/A7nzPeYsbOgbEHIIGb8EtFZqNvcis/nU10u16by8vLg9evXL6bT6fSioKLgfmy/r/bF975cE6h9viVss\u002B9efxzv9BkGRrfzm/YxI2WH2da8DzE7RMZwc7F/jP7\u002BfjRNs/p8vvCFCxd\u002BSaVSMRXA0bjXW3fgw8\u002Be21nz/mvbRlw7xeckbubozR7jVugVorqTSyPTZI0xXvc3UN\u002B8kRr86LqOx\u002BNhcHBwOUsLgL/jg/a28Lq3DzVcXtuS\u002B1RZGMgzqXSSW3cQWxbchknthiquzhbpST6CsqaWysoKAoEAXq8Xq9W67AILQF3Ac/Dl\u002BqGKJuMbZa7PwNX0E9seP8ihHQHeaqokMzWLz16G4nbSl7Axl7eUziNhhbUAVICt61JPP\u002BH90ZkZdfCt8QUTf9kwzH8RUiIR5IsqFaoFm93G6GyBZFqnaq0DKQHlrkcB1KqAan\u002B36UyNLTKinLd8Jd0te5SQtLAYTUlUYtzR0XWDgmliSllalsh7PoBl4kbtgc3i97IrmcNyqGJv8cqlm1KOjiNGxigO36Y4fBsxfBslOk51YZ5ngx78HntJbPUvAlClFntjZry6cL64CyMrVbfTZmkPVSo7qt14HSpa3uDyWJJIMgdSEvS58DjUpQQW73EF1PxEvj2ZLfuzd1rdWqum6taHqpWzUznO3ppB6gaqXaXoqSBZdDEfn\u002BcFi4LNcrcELKW8BIu5oDj3HSscjk3PfX1zaDQxPpWWunsN1G5A2fQoheo64lIhHk8Qcpi81Lgeu3Xple\u002BH9dg7\u002BJ95OBm62nujpy5gMzIpo17LCPdEfIHEXIo7iXls6QUaHlL5ZNdGyt12UJRlyyiKQiQS4fTp0yc1TYtZN1RxOTbN7rB95pnqeM9goKbZtefJp\u002Br9tiJbvCqtVW72N/h5dXsVDpu6eIySXQAUi4VIJEp3d/dJTdPuL2WdnZ09QghhGEaJujD0RerLLCy3hmGIc\u002BfOiWAw2MKSsVdCSvn3qVOn2kt9pJQIIVYV2pUE0DTtH2B\u002BtdIDwn\u002B7nChdLXVvTAAAAABJRU5ErkJggg==",
+              "WhenOpened": "2026-08-17T14:03:11.755Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 27,
+              "Title": "vite.svg",
+              "DocumentMoniker": "C:\\Users\\user\\source\\repos\\PROG7312_PART1_ST10443021\\frontend-smartx\\src\\assets\\vite.svg",
+              "RelativeDocumentMoniker": "frontend-smartx\\src\\assets\\vite.svg",
+              "ToolTip": "C:\\Users\\user\\source\\repos\\PROG7312_PART1_ST10443021\\frontend-smartx\\src\\assets\\vite.svg",
+              "RelativeToolTip": "frontend-smartx\\src\\assets\\vite.svg",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "00000000-0000-0000-0000-000000000000.000000|iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAQESURBVDhPrZRdbJNVHMZ/b/u26xfUbqPYbd2wIKxsbGDYpk6joISJCuIHRkyMVxpDNBpjQjDRZFfeaFiI3ojGS00MshgvIEQkYyTAnJMs4yPb2Nqt27p17d5\u002B0L7v23O8WDc28JIneXK\u002B/ufJ\u002BZ/znD88SEgplXvnurq6jjc2Nn5UWkdKuRQLgBCCfD5PNpvtPnr06JFoNBpbrXAPurq6hoQQolgs/i9N0xQDAwOir69PnDhx4tdwOLxl5X7rygFAR0fHkba2tkohwdRTiNw1lMwP6DM/Y0z9AcDwhMHOljacTmfIbrfXTE5OXkskEon7BO2tbyr1za1HbuTKKm9N9rLW/A7nzPeYsbOgbEHIIGb8EtFZqNvcis/nU10u16by8vLg9evXL6bT6fSioKLgfmy/r/bF975cE6h9viVss\u002B9efxzv9BkGRrfzm/YxI2WH2da8DzE7RMZwc7F/jP7\u002BfjRNs/p8vvCFCxd\u002BSaVSMRXA0bjXW3fgw8\u002Be21nz/mvbRlw7xeckbubozR7jVugVorqTSyPTZI0xXvc3UN\u002B8kRr86LqOx\u002BNhcHBwOUsLgL/jg/a28Lq3DzVcXtuS\u002B1RZGMgzqXSSW3cQWxbchknthiquzhbpST6CsqaWysoKAoEAXq8Xq9W67AILQF3Ac/Dl\u002BqGKJuMbZa7PwNX0E9seP8ihHQHeaqokMzWLz16G4nbSl7Axl7eUziNhhbUAVICt61JPP\u002BH90ZkZdfCt8QUTf9kwzH8RUiIR5IsqFaoFm93G6GyBZFqnaq0DKQHlrkcB1KqAan\u002B36UyNLTKinLd8Jd0te5SQtLAYTUlUYtzR0XWDgmliSllalsh7PoBl4kbtgc3i97IrmcNyqGJv8cqlm1KOjiNGxigO36Y4fBsxfBslOk51YZ5ngx78HntJbPUvAlClFntjZry6cL64CyMrVbfTZmkPVSo7qt14HSpa3uDyWJJIMgdSEvS58DjUpQQW73EF1PxEvj2ZLfuzd1rdWqum6taHqpWzUznO3ppB6gaqXaXoqSBZdDEfn\u002BcFi4LNcrcELKW8BIu5oDj3HSscjk3PfX1zaDQxPpWWunsN1G5A2fQoheo64lIhHk8Qcpi81Lgeu3Xple\u002BH9dg7\u002BJ95OBm62nujpy5gMzIpo17LCPdEfIHEXIo7iXls6QUaHlL5ZNdGyt12UJRlyyiKQiQS4fTp0yc1TYtZN1RxOTbN7rB95pnqeM9goKbZtefJp\u002Br9tiJbvCqtVW72N/h5dXsVDpu6eIySXQAUi4VIJEp3d/dJTdPuL2WdnZ09QghhGEaJujD0RerLLCy3hmGIc\u002BfOiWAw2MKSsVdCSvn3qVOn2kt9pJQIIVYV2pUE0DTtH2B\u002BtdIDwn\u002B7nChdLXVvTAAAAABJRU5ErkJggg==",
+              "WhenOpened": "2026-08-17T14:03:13.937Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 30,
+              "Title": "App.jsx",
+              "DocumentMoniker": "C:\\Users\\user\\source\\repos\\PROG7312_PART1_ST10443021\\frontend-smartx\\src\\App.jsx",
+              "RelativeDocumentMoniker": "frontend-smartx\\src\\App.jsx",
+              "ToolTip": "C:\\Users\\user\\source\\repos\\PROG7312_PART1_ST10443021\\frontend-smartx\\src\\App.jsx",
+              "RelativeToolTip": "frontend-smartx\\src\\App.jsx",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABMAAAA5AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003663|",
+              "WhenOpened": "2026-08-17T13:53:06.962Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

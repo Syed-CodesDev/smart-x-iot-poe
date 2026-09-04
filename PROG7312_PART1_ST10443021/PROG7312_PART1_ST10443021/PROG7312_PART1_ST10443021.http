@@ -1,0 +1,6 @@
+@PROG7312_PART1_ST10443021_HostAddress = http://localhost:5247
+
+GET {{PROG7312_PART1_ST10443021_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

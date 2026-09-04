@@ -1,0 +1,355 @@
+{
+  "openapi": "3.0.4",
+  "info": {
+    "title": "PROG7312_PART1_ST10443021",
+    "version": "1.0"
+  },
+  "paths": {
+    "/api/pillars": {
+      "get": {
+        "tags": [
+          "PROG7312_PART1_ST10443021"
+        ],
+        "operationId": "GetPillars",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/sensors": {
+      "post": {
+        "tags": [
+          "PROG7312_PART1_ST10443021"
+        ],
+        "operationId": "RegisterSensor",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SensorRegistrationRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "PROG7312_PART1_ST10443021"
+        ],
+        "operationId": "ListSensors",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/sensors/{id}/upload": {
+      "post": {
+        "tags": [
+          "PROG7312_PART1_ST10443021"
+        ],
+        "operationId": "UploadSensorAttachment",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "required": [
+                  "file"
+                ],
+                "type": "object",
+                "properties": {
+                  "file": {
+                    "type": "string",
+                    "format": "binary"
+                  }
+                }
+              },
+              "encoding": {
+                "file": {
+                  "style": "form"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/telemetry": {
+      "post": {
+        "tags": [
+          "PROG7312_PART1_ST10443021"
+        ],
+        "operationId": "IngestTelemetry",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TelemetryIngestRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/telemetry/recent": {
+      "get": {
+        "tags": [
+          "PROG7312_PART1_ST10443021"
+        ],
+        "operationId": "GetRecentTelemetry",
+        "parameters": [
+          {
+            "name": "take",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 20
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/telemetry/batch/seed": {
+      "post": {
+        "tags": [
+          "PROG7312_PART1_ST10443021"
+        ],
+        "operationId": "SeedTelemetryBatch",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/telemetry/batch/history": {
+      "get": {
+        "tags": [
+          "PROG7312_PART1_ST10443021"
+        ],
+        "operationId": "GetBatchHistory",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/deployment/validate": {
+      "post": {
+        "tags": [
+          "PROG7312_PART1_ST10443021"
+        ],
+        "operationId": "ValidateDeploymentTree",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DeploymentNode"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/deployment/seed": {
+      "get": {
+        "tags": [
+          "PROG7312_PART1_ST10443021"
+        ],
+        "operationId": "SeedDeploymentTree",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/power/aggregate": {
+      "get": {
+        "tags": [
+          "PROG7312_PART1_ST10443021"
+        ],
+        "operationId": "GetPowerAggregate",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/radar": {
+      "get": {
+        "tags": [
+          "PROG7312_PART1_ST10443021"
+        ],
+        "operationId": "GetRadarFeed",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "DeploymentNode": {
+        "required": [
+          "breakerCapacityWatts",
+          "currentLoadWatts",
+          "name"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "nullable": true
+          },
+          "breakerCapacityWatts": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "currentLoadWatts": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "children": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DeploymentNode"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "SensorCategory": {
+        "enum": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "type": "integer",
+        "format": "int32"
+      },
+      "SensorRegistrationRequest": {
+        "type": "object",
+        "properties": {
+          "deviceMacAddress": {
+            "type": "string",
+            "nullable": true
+          },
+          "deploymentLocation": {
+            "type": "string",
+            "nullable": true
+          },
+          "category": {
+            "$ref": "#/components/schemas/SensorCategory"
+          }
+        },
+        "additionalProperties": false
+      },
+      "TelemetryIngestRequest": {
+        "type": "object",
+        "properties": {
+          "deviceMacAddress": {
+            "type": "string",
+            "nullable": true
+          },
+          "deploymentLocation": {
+            "type": "string",
+            "nullable": true
+          },
+          "category": {
+            "$ref": "#/components/schemas/SensorCategory"
+          },
+          "metricName": {
+            "type": "string",
+            "nullable": true
+          },
+          "unit": {
+            "type": "string",
+            "nullable": true
+          },
+          "valueType": {
+            "$ref": "#/components/schemas/TelemetryValueType"
+          },
+          "floatValue": {
+            "type": "number",
+            "format": "float",
+            "nullable": true
+          },
+          "intValue": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "boolValue": {
+            "type": "boolean",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "TelemetryValueType": {
+        "enum": [
+          0,
+          1,
+          2
+        ],
+        "type": "integer",
+        "format": "int32"
+      }
+    }
+  },
+  "tags": [
+    {
+      "name": "PROG7312_PART1_ST10443021"
+    }
+  ]
+}
