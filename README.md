@@ -8,6 +8,8 @@ brief: hybrid inverters, solar arrays and lithium battery banks publish continuo
 (bus-bar voltage, wattage draw, battery state-of-charge, breaker states) into a .NET 10 Minimal
 API gateway, visualised through an **Interactive Power Flow & Vector Anomaly Radar** dashboard.
 
+**YouTube Link**: https://youtu.be/Nxh2SvmQUGM
+
 ---
 
 ## 1. Solution Structure
