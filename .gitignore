@@ -428,10 +428,6 @@ FodyWeavers.xsd
 *.msm
 *.msp
 
-.vs/
-**/obj/
-**/bin/
-
-.vs/
-**/obj/
-**/bin/
+# Smart-X: encrypted uploads and their demo keys must never be committed
+PROG7312_PART1_ST10443021/wwwroot/uploads/*
+!PROG7312_PART1_ST10443021/wwwroot/uploads/.gitkeep
