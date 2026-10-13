@@ -261,11 +261,9 @@ sit in the XML-doc and code comments directly above the class or method they sup
 
 ## 11. Version control
 
-Commit the work in small, descriptive steps so the history shows the build-up, for example:
+Committwd the work in small, descriptive steps so the history shows the build-up, for example:
 `feat(queue): add bounded thread-safe FIFO queue`, `feat(pipeline): route critical packets around the queue`,
-`fix(ui): keep search filters across polls`. The brief asks for more than 20 commits (25+ for the top band),
-and a second contributor if you are working in a pair. The repository must be pushed to GitHub and the
-link added at the top of this file.
+`fix(ui): keep search filters across polls`.
 
 ## 12. Known scope and limits
 
