@@ -2,8 +2,8 @@ export default function DashboardHeader({ streak }) {
     return (
         <header>
             <div>
-                <h1>Smart-X: Micro-Grid Clean Energy &amp; Telemetry Orchestrator</h1>
-                <div className="tag">Off-Grid Solar Inverter &amp; Lithium Battery Bank Management Gateway</div>
+                <h1>Smart-X: IoT Mesh Telemetry &amp; Command Orchestrator</h1>
+                <div className="tag">Micro-grid inverters, battery banks and hydroponic nodes on one gateway</div>
             </div>
             <div className="streak">
                 <div>
