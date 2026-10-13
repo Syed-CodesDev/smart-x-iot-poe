@@ -2,7 +2,7 @@ export default function SensorRegistrationForm({ form, setForm, onSubmit }) {
     return (
         <div className="card">
             <h2>Register Sensor / Inverter Node</h2>
-            <p className="sub">Device MAC, deployment location and category — pushed to the ingestion API.</p>
+            <p className="sub">Device MAC, deployment location and category. Registered sensors also appear in the live device registry on the Command Stream page.</p>
             <form onSubmit={onSubmit}>
                 <label>Device MAC Address</label>
                 <input required value={form.deviceMacAddress} onChange={e => setForm({ ...form, deviceMacAddress: e.target.value })} placeholder="AA:BB:CC:DD:EE:FF" />

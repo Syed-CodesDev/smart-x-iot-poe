@@ -225,3 +225,135 @@ pre {
 small.hint {
     color: var(--muted);
 }
+
+/* ---------------------------------------------------------------------
+   PROG7312 Part 2 additions — Real-Time Command Stream & History page.
+   Reuses the existing design tokens (--bg, --panel, --accent, etc.) and
+   the .card/.row/pre utility classes already defined above, so the new
+   page matches the Part 1 ingestion page visually.
+--------------------------------------------------------------------- */
+
+.pillar {
+    cursor: pointer;
+    font: inherit;
+    text-align: left;
+}
+
+    .pillar.disabled {
+        cursor: not-allowed;
+    }
+
+    .pillar.selected {
+        background: var(--panel-2);
+    }
+
+.device-list, .history-list {
+    margin-top: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-height: 320px;
+    overflow-y: auto;
+}
+
+.device-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: var(--panel-2);
+    border-left: 3px solid var(--border);
+    font-size: 12.5px;
+}
+
+    .device-row.status-warning { border-left-color: var(--warn); }
+    .device-row.status-anomaly { border-left-color: var(--bad); }
+    .device-row.status-disconnected { border-left-color: var(--bad); opacity: 0.75; }
+    .device-row.status-normal { border-left-color: var(--good); }
+
+.device-row-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.status-pill {
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 10.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    background: var(--panel);
+    border: 1px solid var(--border);
+}
+
+    .status-pill.status-normal { color: var(--good); border-color: var(--good); }
+    .status-pill.status-warning { color: var(--warn); border-color: var(--warn); }
+    .status-pill.status-anomaly, .status-pill.status-disconnected { color: var(--bad); border-color: var(--bad); }
+
+.small-btn {
+    width: auto;
+    padding: 4px 10px;
+    font-size: 11px;
+    margin: 0;
+}
+
+.history-item {
+    padding: 8px 10px;
+    border-radius: 8px;
+    background: var(--panel-2);
+    border-left: 3px solid var(--border);
+    font-size: 12.5px;
+}
+
+    .history-item.status-warning, .history-item.severity-high { border-left-color: var(--warn); }
+    .history-item.status-anomaly, .history-item.severity-critical { border-left-color: var(--bad); }
+    .history-item.status-normal, .history-item.severity-low { border-left-color: var(--good); }
+    .history-item.severity-medium { border-left-color: var(--accent); }
+
+    .history-item.rec-insight { border-left-color: var(--bad); }
+    .history-item.rec-pattern { border-left-color: var(--accent); }
+
+.rec-badge {
+    display: inline-block;
+    font-size: 9.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+    margin-bottom: 3px;
+}
+
+/* ---------------------------------------------------------------------
+   PROG7312 Part 2 (revision): routing nav, stats strip, charts, banners.
+--------------------------------------------------------------------- */
+.pillars a.pillar { text-decoration: none; color: inherit; cursor: pointer; }
+.pillars a.pillar:hover { border-color: var(--accent); }
+.pillar.selected { background: var(--panel-2); border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
+
+.api-chip { margin-left: auto; align-self: center; font-size: 11px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--border); color: var(--muted); }
+.api-chip.online { color: var(--good); border-color: var(--good); }
+.api-chip.offline { color: var(--bad); border-color: var(--bad); }
+
+.banner { margin: 0 28px 14px; padding: 10px 14px; border-radius: 10px; background: var(--panel-2); border: 1px solid var(--accent); font-size: 12.5px; }
+.banner.bad { border-color: var(--bad); color: #ffb4ac; }
+button.link { width: auto; display: inline; margin: 0 0 0 8px; padding: 0; background: none; border: none; color: var(--accent); font-size: 12px; font-weight: 600; text-decoration: underline; }
+
+.stats-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px; padding: 0 28px 16px; }
+.stat { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; }
+.stat-value { font-size: 20px; font-weight: 800; }
+.stat-label { font-size: 10.5px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+.stat.good .stat-value { color: var(--good); }
+.stat.warn .stat-value { color: var(--warn); }
+.stat.bad .stat-value { color: var(--bad); }
+
+.line-chart { width: 100%; height: auto; margin-top: 12px; background: #0e1627; border-radius: 10px; }
+
+.mac { color: var(--muted); font-size: 11px; margin-left: 6px; }
+.chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 5px; }
+.chip { font-size: 10.5px; padding: 2px 8px; border-radius: 999px; background: var(--panel); border: 1px solid var(--accent); color: var(--accent); }
+.node-row { display: flex; justify-content: space-between; align-items: center; }
+.history-item.processed { opacity: .65; }
+.history-item.top-of-stack { border-left-color: var(--accent); }
+.history-item.rec-forecast { border-left-color: var(--warn); }
+.card button + .history-list, .card .row + button { margin-top: 10px; }
