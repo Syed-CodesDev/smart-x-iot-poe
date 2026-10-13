@@ -1,15 +1,48 @@
+# Smart-X: API + React dashboard + optional device simulator.
+#   docker compose up --build                     -> API (5080) and dashboard (5500)
+#   docker compose --profile simulator up --build -> also starts the virtual device fleet
 services:
   smartx-api:
     build:
       context: .
       dockerfile: Dockerfile
-    container_name: prog7312-part1-st10443021-api
+    container_name: smartx-api
     ports:
       - "5080:5080"
     environment:
       - ASPNETCORE_URLS=http://0.0.0.0:5080
+      - Smartx__HeartbeatTimeoutSeconds=120
     volumes:
       - smartx-uploads:/app/wwwroot/uploads
+
+  smartx-web:
+    build:
+      context: ./frontend-smartx
+      dockerfile: Dockerfile
+      args:
+        # The browser (not the container) calls the API, so this is the host-visible address.
+        VITE_API_URL: http://localhost:5080
+    container_name: smartx-web
+    ports:
+      - "5500:80"
+    depends_on:
+      - smartx-api
+
+  # Separate process that POSTs telemetry to the API like ESP32 nodes would.
+  smartx-simulator:
+    image: node:22-alpine
+    container_name: smartx-simulator
+    profiles: ["simulator"]
+    working_dir: /sim
+    volumes:
+      - ./simulator:/sim:ro
+    environment:
+      - API_URL=http://smartx-api:5080
+      - INTERVAL_MS=2000
+      - FAULT_RATE=0.01
+    command: ["node", "device-simulator.mjs"]
+    depends_on:
+      - smartx-api
 
 volumes:
   smartx-uploads:
