@@ -10,9 +10,9 @@ a real-time processing engine: every device packet flows through a FIFO queue, a
 alert path, a live device dictionary, a sorted timeline, a duplicate-safe disconnect set and a
 predictive Action Engine.
 
-**Part 1 YouTube demo**: https://youtu.be/Nxh2SvmQUGM
-**Part 2 YouTube demo**: _paste your Part 2 link here before submitting_
-**GitHub repository**: _paste your repository URL here before submitting_
+**Part 1 YouTube demo**: https://youtu.be/Nxh2SvmQUGM  
+**Part 2 YouTube demo**:   
+**GitHub repository**:   
 
 ---
 
