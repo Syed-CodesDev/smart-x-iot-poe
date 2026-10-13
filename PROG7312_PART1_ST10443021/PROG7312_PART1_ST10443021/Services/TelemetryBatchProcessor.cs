@@ -1,4 +1,4 @@
-﻿namespace PROG7312_PART1_ST10443021.Services
+namespace PROG7312_PART1_ST10443021.Services
 {
     public sealed record PhaseAverage(string PhaseLabel, float AverageVoltage, float MinVoltage, float MaxVoltage, int SampleCount);
 
@@ -19,7 +19,18 @@
         private static readonly string[] PhaseLabels = { "Phase A", "Phase B", "Phase C" };
 
         /// <summary>Historical, cleaned batch averages - the optimised List&lt;T&gt; side of the pipeline.</summary>
-        public List<PhaseAverage[]> HistoricalBatches { get; } = new();
+        private readonly object _sync = new();
+        private readonly List<PhaseAverage[]> _historicalBatches = new();
+
+        /// <summary>
+        /// Copy of the history. Part 2 fix: the list is now guarded by a lock
+        /// (Microsoft, 2026m) and callers get a snapshot, so concurrent requests
+        /// cannot trigger a "collection was modified" error.
+        /// </summary>
+        public List<PhaseAverage[]> HistoricalBatches
+        {
+            get { lock (_sync) { return _historicalBatches.ToList(); } }
+        }
 
         /// <summary>
         /// Accepts a jagged array of raw voltage spike samples (outer index = phase 0..2,
@@ -61,7 +72,7 @@
                 );
             }
 
-            HistoricalBatches.Add(reducedBatch);
+            lock (_sync) { _historicalBatches.Add(reducedBatch); }
             return reducedBatch;
         }
 
