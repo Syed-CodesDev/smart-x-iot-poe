@@ -1,6 +1,32 @@
-@PROG7312_PART1_ST10443021_HostAddress = http://localhost:5247
+@Host = http://localhost:5080
 
-GET {{PROG7312_PART1_ST10443021_HostAddress}}/weatherforecast/
-Accept: application/json
+### Ingest one telemetry packet like a device would (routine reading -> FIFO queue)
+POST {{Host}}/api/telemetry
+Content-Type: application/json
 
-###
+{
+  "deviceMacAddress": "3A:1F:9C:22:B0:01",
+  "deploymentLocation": "Inverter Array 01",
+  "category": "PowerConsumption",
+  "metricName": "ActiveDrawWatts",
+  "unit": "W",
+  "valueType": "Int",
+  "intValue": 2100
+}
+
+### Ingest a power spike (critical -> bypasses the FIFO queue, raises a priority alert)
+POST {{Host}}/api/telemetry
+Content-Type: application/json
+
+{
+  "deviceMacAddress": "3A:1F:9C:22:B0:01",
+  "deploymentLocation": "Inverter Array 01",
+  "category": "PowerConsumption",
+  "metricName": "ActiveDrawWatts",
+  "unit": "W",
+  "valueType": "Int",
+  "intValue": 3900
+}
+
+### Pipeline statistics
+GET {{Host}}/api/system/stats
