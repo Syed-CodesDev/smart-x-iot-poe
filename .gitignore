@@ -427,3 +427,11 @@ FodyWeavers.xsd
 *.msix
 *.msm
 *.msp
+
+.vs/
+**/obj/
+**/bin/
+
+.vs/
+**/obj/
+**/bin/
