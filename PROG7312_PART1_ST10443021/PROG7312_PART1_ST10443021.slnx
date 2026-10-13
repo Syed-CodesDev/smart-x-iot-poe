@@ -1,5 +1,5 @@
 <Solution>
-  <Project Path="frontend-SmartX/frontend-smartx.esproj">
+  <Project Path="frontend-smartx/frontend-smartx.esproj">
     <Build />
     <Deploy />
   </Project>
