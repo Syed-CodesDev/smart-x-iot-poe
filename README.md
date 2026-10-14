@@ -106,7 +106,7 @@ docker compose --profile simulator up --build   # ...plus the device simulator
 
 ---
 
-## 5. Navigation and state (Main Menu, 30 marks)
+## 5. Navigation and state (Main Menu)
 
 - The menu is built from `GET /api/pillars`, with a built-in fallback so it still renders, with an
   "API offline" chip, if the API is down.
