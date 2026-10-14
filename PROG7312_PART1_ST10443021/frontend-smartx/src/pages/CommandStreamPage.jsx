@@ -1,8 +1,9 @@
-import { useCallback } from "react";
-import { api } from "../api.js";
+import { useCallback, useEffect } from "react";
+import { api, apiStatus } from "../api.js";
 import { usePolling } from "../hooks/usePolling.js";
 import { useStore } from "../state/store.js";
 import { commandStore } from "../state/stores.js";
+import { searchFromFilters } from "../state/filterUrl.js";
 
 import StatsStrip from "../components/StatsStrip.jsx";
 import DeviceRegistryPanel from "../components/DeviceRegistryPanel.jsx";
@@ -21,6 +22,8 @@ import TimelinePanel from "../components/TimelinePanel.jsx";
 // server applies them on every refresh and a search is never wiped by the next
 // poll (marking-report fix). All state is in commandStore, so it survives
 // navigating to another pillar, and polling stops while this page is not mounted.
+// The filters are also written into the address (?status=Anomaly&q=pump) so F5, a bookmark or a
+// duplicated tab reopens the page with them already applied.
 export default function CommandStreamPage() {
     const s = useStore(commandStore);
     const { filters, dashboard } = s;
@@ -33,17 +36,24 @@ export default function CommandStreamPage() {
         return p.toString();
     };
 
+    // api() records online/offline in the shared apiStatus (see api.js); the global banner shows it.
     const refresh = useCallback(async (signal) => {
         try {
             const data = await api(`/api/dashboard?${buildQuery(commandStore.get().filters)}`, { signal });
-            commandStore.set({ dashboard: data, online: true });
-        } catch (e) {
-            if (e.name !== "AbortError") commandStore.set({ online: false });
-        }
+            commandStore.set({ dashboard: data });
+        } catch { /* offline or cancelled: keep showing the last known data */ }
     }, []);
     // Re-poll immediately whenever a filter changes (new callback identity restarts the hook).
     const pollWithFilters = useCallback((signal) => refresh(signal), [refresh, filters.category, filters.status, filters.query]); // eslint-disable-line react-hooks/exhaustive-deps
     usePolling(pollWithFilters, 2000);
+
+    // Mirror the filters into the address bar (replaceState: no extra history entries, no router
+    // re-render, so it cannot loop).
+    useEffect(() => {
+        const qs = searchFromFilters({ category: filters.category, status: filters.status, query: filters.query });
+        const target = window.location.pathname + (qs ? `?${qs}` : "");
+        if (target !== window.location.pathname + window.location.search) window.history.replaceState(window.history.state, "", target);
+    }, [filters.category, filters.status, filters.query]);
 
     // Runs an action, reports failures in the notice bar and always refreshes afterwards.
     const act = (fn) => async (...args) => {
@@ -51,7 +61,8 @@ export default function CommandStreamPage() {
             commandStore.set({ notice: "" });
             await fn(...args);
         } catch (e) {
-            commandStore.set({ notice: e.message || "Request failed" });
+            // When the API is down the global banner already says so; do not stack a second message.
+            if (apiStatus.get().online) commandStore.set({ notice: e.message || "Request failed" });
         } finally {
             refresh();
         }
@@ -116,7 +127,15 @@ export default function CommandStreamPage() {
         } else if (r.actionType === "Command") {
             commandStore.set({
                 commandForm: { deviceMacAddress: r.targetMac ?? "", type: r.command ?? "TogglePump", parameter: "" },
-                notice: `Prefilled ${r.command} for ${r.targetMac}. Review it in the Manual Override Console, then press Issue Override.`,
+                notice: `Prefilled ${r.command} for ${r.targetMac}. Review it in the Manual Override Console, then press Issue Override. Nothing has been run yet.`,
+            });
+            // Bring the console into view and flash it, so it is obvious the form was filled (not executed).
+            requestAnimationFrame(() => {
+                const card = document.getElementById("override-console");
+                card?.scrollIntoView({ behavior: "smooth", block: "center" });
+                card?.classList.remove("flash");
+                void card?.offsetWidth;
+                card?.classList.add("flash");
             });
         } else if (r.actionType === "Inspect") {
             commandStore.set({ filters: { ...filters, query: r.targetMac ?? "" }, chart: { mac: r.targetMac ?? "", metric: "" } });
@@ -128,7 +147,6 @@ export default function CommandStreamPage() {
 
     return (
         <>
-            {!s.online && <div className="banner bad">Cannot reach the Smart-X API. Showing the last known data; retrying every 2 seconds.</div>}
             {s.notice && <div className="banner">{s.notice} <button className="link" onClick={() => commandStore.set({ notice: "" })}>dismiss</button></div>}
 
             <StatsStrip stats={d?.stats} totalDevices={d?.totalDevices ?? 0} paused={d?.queue?.consumerPaused} />
@@ -138,7 +156,7 @@ export default function CommandStreamPage() {
                     <DeviceRegistryPanel
                         devices={d?.devices ?? []} totalDevices={d?.totalDevices ?? 0}
                         filters={filters} setFilters={setFilters} onSearch={search} onClear={clearFilters} onSeed={seed}
-                        onReportDisconnect={reportDisconnect} disconnectedMacs={d?.disconnected ?? []}
+                        onReportDisconnect={reportDisconnect} disconnectedMacs={d?.disconnected ?? []} loading={d === null}
                     />
                     <TimelineChartPanel deviceOptions={deviceOptions} chart={s.chart} setChart={(chart) => commandStore.set({ chart })} />
                     <TelemetryQueuePanel

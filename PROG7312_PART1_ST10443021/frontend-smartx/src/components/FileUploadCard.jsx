@@ -6,7 +6,11 @@ export default function FileUploadCard({ sensors, uploadSensorId, setUploadSenso
             <label>Sensor</label>
             <select value={uploadSensorId} onChange={e => setUploadSensorId(e.target.value)}>
                 <option value="">Select a sensor…</option>
-                {sensors.map(s => <option key={s.sensorId} value={s.sensorId}>{s.deviceMacAddress} — {s.deploymentLocation}</option>)}
+                {sensors.map(s => (
+                    <option key={s.sensorId} value={s.sensorId}>
+                        {s.deviceMacAddress} — {s.deploymentLocation} ({s.attachments?.length ?? 0} attached)
+                    </option>
+                ))}
             </select>
             <label>File (.json, .log, .txt, .jpg, .png)</label>
             <input type="file" ref={fileRef} />

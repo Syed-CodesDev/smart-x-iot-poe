@@ -164,4 +164,66 @@ public class DataStructureTests
         var forecasts = new ActionRecommendationEngine().GetSuggestions(reg).Where(s => s.Kind == RecommendationKind.TrendForecast).ToList();
         Assert.All(forecasts, f => Assert.Equal("B", f.TargetMac));
     }
+
+    // Step 5 regression tests: the "Prefill command" button only exists when the engine
+    // returns a Command suggestion, so the demo must produce one every time it is pressed.
+    private static TelemetryPipeline NewPipeline(DeviceRegistryService reg, ActionRecommendationEngine engine) => new(
+        new TelemetryRingBuffer<TelemetryPacket<float>>(10), new TelemetryRingBuffer<TelemetryPacket<int>>(10),
+        new TelemetryRingBuffer<TelemetryPacket<bool>>(10), new TelemetryMessageQueue<TelemetryIngestRequest>(),
+        new CriticalAlertQueue(), reg, engine);
+
+    private static void RunTrainDemoEndpoint(TelemetryPipeline pipeline, ActionRecommendationEngine engine)
+    {
+        // Mirrors POST /api/recommendations/train-demo in Program.cs.
+        var moisture = DeviceFleet.Find(DeviceFleet.MoistureMac)!;
+        var pump = DeviceFleet.Find(DeviceFleet.PumpMac)!;
+        pipeline.Ingest(DeviceFleet.NormalReading(pump, Random.Shared));
+        pipeline.Drain(4);
+        engine.TrainDemoPattern(4);
+        pipeline.Ingest(DeviceFleet.FaultReading(moisture, Random.Shared));
+    }
+
+    [Fact]
+    public void Demo_FirstClick_ShowsInsightSearchAndCommandSuggestions()
+    {
+        var reg = new DeviceRegistryService();
+        var engine = new ActionRecommendationEngine();
+        var pipeline = NewPipeline(reg, engine);
+        RunTrainDemoEndpoint(pipeline, engine);
+
+        var s = engine.GetSuggestions(reg);
+        Assert.Contains(s, x => x.Kind == RecommendationKind.AutomatedInsight && x.TargetMac == DeviceFleet.MoistureMac);
+        Assert.Contains(s, x => x.ActionType == SuggestedActionType.Search && x.Query == "pump a");
+        Assert.Contains(s, x => x.ActionType == SuggestedActionType.Command && x.TargetMac == DeviceFleet.PumpMac && x.Command == "TogglePump");
+    }
+
+    [Fact]
+    public void Demo_SecondClickWhileAlertStillPending_StillShowsCommandSuggestion()
+    {
+        // The duplicate alert is suppressed on the 2nd click (or when the simulator already raised it),
+        // so nothing "Alert:SoilMoisture" gets recorded and the demo's last event used to be the command.
+        var reg = new DeviceRegistryService();
+        var engine = new ActionRecommendationEngine();
+        var pipeline = NewPipeline(reg, engine);
+        RunTrainDemoEndpoint(pipeline, engine);
+        RunTrainDemoEndpoint(pipeline, engine);
+
+        var s = engine.GetSuggestions(reg);
+        Assert.Contains(s, x => x.ActionType == SuggestedActionType.Command && x.TargetMac == DeviceFleet.PumpMac);
+        Assert.Contains(s, x => x.ActionType == SuggestedActionType.Search && x.Query == "pump a");
+    }
+
+    [Fact]
+    public void Confidence_ChangesWhenOperatorKeepsSearchingPumpA()
+    {
+        var reg = new DeviceRegistryService();
+        var engine = new ActionRecommendationEngine();
+        var pipeline = NewPipeline(reg, engine);
+        RunTrainDemoEndpoint(pipeline, engine);
+
+        double Conf() => engine.GetSuggestions(reg).First(x => x.ActionType == SuggestedActionType.Command).Confidence;
+        var seen = new List<double> { Conf() };
+        for (int i = 0; i < 3; i++) { engine.RecordSearch("pump a"); seen.Add(Conf()); }
+        Assert.True(seen[^1] > seen[0], "confidence should rise as the operator repeats the pattern: " + string.Join(", ", seen));
+    }
 }

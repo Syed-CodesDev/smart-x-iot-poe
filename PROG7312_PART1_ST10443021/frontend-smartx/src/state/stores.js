@@ -1,4 +1,5 @@
 import { createStore } from "./store.js";
+import { filtersFromSearch } from "./filterUrl.js";
 
 // Part 1 (Ingestion) page state. Kept here, not in the page component, so that
 // switching to the Command Stream and back never loses a half-filled form,
@@ -15,6 +16,7 @@ export const ingestionStore = createStore(
         powerResult: null,
         radar: [],
         ackedThisTick: {},
+        notice: null,
     },
     ["form", "uploadSensorId", "streak", "batchResult", "validationResult", "powerResult"],
 );
@@ -33,7 +35,14 @@ export const commandStore = createStore(
         lastProcessed: null,
         lastProcessedAlert: null,
         dashboard: null,
-        online: true,
     },
     ["filters", "raiseForm", "commandForm", "chart"],
 );
+
+// A filter in the address (/command-stream?status=Anomaly&q=pump) beats whatever sessionStorage
+// remembers, and is applied before the first render, so F5, a bookmark or a duplicated tab
+// reopens the page with the same filters already applied.
+if (typeof window !== "undefined") {
+    const fromUrl = filtersFromSearch(window.location.search);
+    if (fromUrl) commandStore.set({ filters: fromUrl });
+}

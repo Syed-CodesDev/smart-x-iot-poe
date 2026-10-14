@@ -70,6 +70,11 @@ app.UseStaticFiles();
 // Pillar 2: Real-Time Command Stream & History (active — PROG7312 Part 2)
 // Pillar 3: Network Topology & Mesh Routing (disabled — final PoE)
 // ---------------------------------------------------------------------------
+// Lightweight liveness probe. The dashboard pings this every few seconds from every page so it can
+// show an "API offline" banner (and recover) without touching any heavier endpoint.
+app.MapGet("/api/health", () => Results.Ok(new { Status = "ok", TimeUtc = DateTimeOffset.UtcNow }))
+.WithName("GetHealth");
+
 app.MapGet("/api/pillars", () => Results.Ok(new[]
 {
     new { Id = 1, Title = "Micro-Grid Ingestion & Telemetry", Active = true,  Route = "/ingestion" },
