@@ -42,7 +42,7 @@ public sealed class ActionRecommendationEngine
 {
     private const int MaxEvents = 200;
     private const int ContextDepth = 3;
-    private const int MaxSuggestions = 12;
+    private const int MaxSuggestions = 16;
     private const double MinSupport = 1.5;       // weighted observations needed before a pattern is trusted
     private const double MinRSquared = 0.6;
     private const int MinTrendPoints = 6;
@@ -87,6 +87,12 @@ public sealed class ActionRecommendationEngine
             Learn("Search:pump a");
             Learn($"Cmd:{CommandType.TogglePump}@{DeviceFleet.PumpMac}");
         }
+
+        // End on the alert, exactly as in real life (the alert fires first, THEN the operator reacts).
+        // Without this the most recent event is the command itself, and GetSuggestions deliberately
+        // hides a suggestion equal to the most recent event, so "Run TogglePump on Pump A" (and its
+        // Prefill command button) vanished whenever the pipeline had already de-duplicated the alert.
+        Learn("Alert:SoilMoisture");
     }
 
     private void Learn(string token)
@@ -99,6 +105,9 @@ public sealed class ActionRecommendationEngine
             {
                 var prior = _events[_events.Count - distance];
                 if (now - prior.AtUtc > ContextWindow) break;
+                // Searching the same text again is a repeat, not a new step in the pattern: ignoring
+                // the A -> A link stops a repeated search from diluting the real "search -> command" link.
+                if (prior.Token.Equals(token, StringComparison.OrdinalIgnoreCase)) continue;
 
                 if (!_transitions.TryGetValue(prior.Token, out var row))
                 {

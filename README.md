@@ -115,11 +115,18 @@ docker compose --profile simulator up --build   # ...plus the device simulator
 - **State survives navigation.** Forms, search filters, the selected chart device, the streak and last
   results live in module-level stores (`src/state`) rather than inside page components, and are mirrored
   to `sessionStorage`, so they even survive a refresh.
-- A page only polls while it is on screen, so hidden pages do not keep hitting the API.
+- A page only polls while it is on screen, so hidden pages do not keep hitting the API. The only request
+  that runs on every page is a tiny health probe (`GET /api/health`, every 4 s) that drives the offline banner.
+- **Offline handling.** Every request updates one shared connectivity flag. If the API stops, a red
+  *API offline* banner appears on every page, the nav chip turns red, pollers go quiet (no error spam) and the
+  last known data stays on screen. When the API returns, a green *Connection restored* banner shows and
+  every page refreshes immediately.
+- **Filters live in the address bar** (`/command-stream?status=Anomaly&q=pump`) as well as `sessionStorage`,
+  so F5, a bookmark or a duplicated tab keeps them.
 
 **Test it:** on Command Stream type `pump` in the search box and pick a status filter, switch to
 Ingestion, half-fill the sensor form, press the browser Back button, and return. The filter, the
-form and the data are all still there. Press F5: you stay on the same page with the filters kept.
+form and the data are all still there. Press F5: you stay on the same page with the filters kept (and see them in the address bar).
 
 ---
 
@@ -192,7 +199,11 @@ The engine mixes three sources and ranks them with a priority queue:
    *critical moisture alert → search "pump a" → TogglePump on Pump A* and injects a real critical moisture drop.
 2. Without searching anything, the panel now shows an Automated Insight for Moisture Sensor B **and** the
    suggestions *Search for "pump a"* and *Run TogglePump on Hydroponic Bay / Pump A*, with confidence values.
-3. **Search this** fills the search box; **Prefill command** fills the console (it never runs a command by itself).
+3. **Search this** fills the search box; **Prefill command** fills the console and scrolls to it (it never runs a command by itself).
+4. **Dynamic confidence:** press **Search** for `pump a` three or four more times. The *Run TogglePump* confidence
+   rises (about 31% → 39% → 48% → 52%) because each search reinforces *search → command*. The *Search for "pump a"*
+   suggestion disappears once you have just done it (the engine never suggests the step you just took).
+   The demo button can be pressed repeatedly; the suggestions stay.
 
 **Test trend forecasting:** run the simulator for about a minute. Battery Bank A drains steadily and a
 *Trend Forecast* appears such as "BatterySoC on Battery Bank A is heading for critical ... about N min".
@@ -219,7 +230,7 @@ The engine mixes three sources and ranks them with a priority queue:
 | GET/POST | `/api/nodes/disconnected` · `/api/nodes/disconnected/{mac}` · `/api/nodes/reconnect/{mac}` | HashSet |
 | POST/GET | `/api/recommendations/search` · `/api/recommendations` · `/api/recommendations/train-demo` | Engine |
 | POST | `/api/simulate/load?count=` · `/api/simulate/fault` | Load test and fault injection |
-| GET | `/api/system/stats` · `/api/dashboard` | Counters; the one-call dashboard snapshot |
+| GET | `/api/system/stats` · `/api/dashboard` · `/api/health` | Counters; the one-call dashboard snapshot; liveness probe |
 | GET | `/api/pillars`, `/api/sensors`, `/api/radar`, `/api/power/aggregate`, `/api/deployment/*` | Part 1 |
 
 ---
@@ -231,7 +242,8 @@ dotnet test PROG7312_PART1_ST10443021.Tests
 ```
 They cover FIFO order, queue back-pressure, priority ordering and tie-breaking, alert de-duplication,
 the classifier, HashSet duplicate safety, reconnect, timeline ordering, Undo (LIFO and snapshot
-restore), the critical-bypass path and the engine's learned suggestion.
+restore), the critical-bypass path, the engine's learned suggestion, and that the demo always yields the
+Insight, the Search and the Command suggestion (so the *Prefill command* button exists) with confidence that rises.
 
 ---
 

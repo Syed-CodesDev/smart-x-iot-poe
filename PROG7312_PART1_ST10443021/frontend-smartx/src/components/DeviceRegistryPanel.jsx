@@ -4,7 +4,7 @@
 // Enter) additionally records the query so the recommendation engine can learn
 // from it.
 export default function DeviceRegistryPanel({
-    devices, totalDevices, filters, setFilters, onSearch, onClear, onSeed, onReportDisconnect, disconnectedMacs,
+    devices, totalDevices, filters, setFilters, onSearch, onClear, onSeed, onReportDisconnect, disconnectedMacs, loading = false,
 }) {
     const filtered = filters.category || filters.status || filters.query;
     return (
@@ -47,10 +47,10 @@ export default function DeviceRegistryPanel({
                 <button className="secondary" onClick={onSeed}>Seed mock devices</button>
             </div>
 
-            <p className="sub" style={{ margin: "10px 0 0" }}>Showing {devices.length} of {totalDevices} devices{filtered ? " (filtered)" : ""}.</p>
+            <p className="sub" style={{ margin: "10px 0 0" }}>{loading ? "Loading devices…" : `Showing ${devices.length} of ${totalDevices} devices${filtered ? " (filtered)" : ""}.`}</p>
             <div className="device-list">
-                {totalDevices === 0 && <p className="sub">No devices yet. Click "Seed mock devices", run the device simulator, or register a sensor on the Ingestion pillar.</p>}
-                {totalDevices > 0 && devices.length === 0 && <p className="sub">No devices match these filters.</p>}
+                {!loading && totalDevices === 0 && <p className="sub">No devices yet. Click "Seed mock devices", run the device simulator, or register a sensor on the Ingestion pillar.</p>}
+                {!loading && totalDevices > 0 && devices.length === 0 && <p className="sub">No devices match these filters.</p>}
                 {devices.map(d => (
                     <div key={d.macAddress} className={`device-row status-${d.status?.toLowerCase()}`}>
                         <div>

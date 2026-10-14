@@ -357,3 +357,13 @@ button.link { width: auto; display: inline; margin: 0 0 0 8px; padding: 0; backg
 .history-item.top-of-stack { border-left-color: var(--accent); }
 .history-item.rec-forecast { border-left-color: var(--warn); }
 .card button + .history-list, .card .row + button { margin-top: 10px; }
+
+/* ---- Step 5 / marking-report fixes ---- */
+.banner.good { border-color: var(--good); color: var(--good); }
+.card.flash { animation: card-flash 1.6s ease-out 1; }
+@keyframes card-flash {
+    0%   { box-shadow: 0 0 0 3px var(--accent); }
+    100% { box-shadow: 0 0 0 0 transparent; }
+}
+.attachment-list { margin: 6px 0 0; padding-left: 18px; font-size: 12px; }
+.attachment-list li { margin: 2px 0; }

@@ -4,7 +4,7 @@
 // the "Overrides" chips on the device list really revert (LIFO).
 export default function CommandConsole({ deviceOptions, form, setForm, onIssue, onUndo, history, undoMessage }) {
     return (
-        <div className="card">
+        <div className="card" id="override-console">
             <h2>Manual Override Console</h2>
             <p className="sub">Stack&lt;OverrideCommand&gt;: issue an override, then Undo reverts the most recent one first.</p>
 
