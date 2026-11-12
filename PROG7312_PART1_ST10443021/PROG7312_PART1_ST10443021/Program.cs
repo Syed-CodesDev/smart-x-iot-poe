@@ -48,6 +48,8 @@ builder.Services.AddSingleton<DeviceRegistryService>();
 builder.Services.AddSingleton<ActionRecommendationEngine>();
 // The ingestion path, the command/undo logic and the background consumer.
 builder.Services.AddSingleton<ConsumerControl>();
+builder.Services.AddSingleton<TelemetryHistoryService>();
+builder.Services.AddSingleton<MeshService>();
 builder.Services.AddSingleton<TelemetryPipeline>();
 builder.Services.AddSingleton<CommandService>();
 builder.Services.AddHostedService<TelemetryConsumerService>();
@@ -68,7 +70,7 @@ app.UseStaticFiles();
 // ---------------------------------------------------------------------------
 // Pillar 1: Micro-Grid Ingestion & Telemetry (active — PROG7312 Part 1)
 // Pillar 2: Real-Time Command Stream & History (active — PROG7312 Part 2)
-// Pillar 3: Network Topology & Mesh Routing (disabled — final PoE)
+// Pillar 3: Network Topology & Mesh Routing (active — final PoE)
 // ---------------------------------------------------------------------------
 // Lightweight liveness probe. The dashboard pings this every few seconds from every page so it can
 // show an "API offline" banner (and recover) without touching any heavier endpoint.
@@ -79,7 +81,7 @@ app.MapGet("/api/pillars", () => Results.Ok(new[]
 {
     new { Id = 1, Title = "Micro-Grid Ingestion & Telemetry", Active = true,  Route = "/ingestion" },
     new { Id = 2, Title = "Real-Time Command Stream & History", Active = true, Route = "/command-stream" },
-    new { Id = 3, Title = "Network Topology & Mesh Routing", Active = false, Route = "/topology" },
+    new { Id = 3, Title = "Network Topology & Mesh Routing", Active = true, Route = "/topology" },
 }))
 .WithName("GetPillars");
 
@@ -391,7 +393,7 @@ app.MapPost("/api/nodes/reconnect/{mac}", (string mac, DeviceRegistryService reg
 // -----------------------------------------------------------------------
 // Load and fault simulation. These generate packets server-side and push them
 // through the SAME pipeline a device uses, to prove the structures under load and
-// to give the marker a one-click "simulate a high-priority alert".
+// to give a one-click "simulate a high-priority alert" for demos.
 // (For packets that arrive over real HTTP from an external client, use
 // simulator/device-simulator.mjs.)
 // -----------------------------------------------------------------------
@@ -464,7 +466,7 @@ app.MapGet("/api/system/stats", (TelemetryPipeline pipeline, DeviceRegistryServi
 
 // One request instead of seven: the dashboard polls this. The optional filters are
 // applied server-side, so a search stays applied on every refresh instead of being
-// overwritten by the next poll (marking-report fix).
+// overwritten by the next poll.
 app.MapGet("/api/dashboard", (
     DeviceRegistryService registry,
     TelemetryMessageQueue<TelemetryIngestRequest> queue,
@@ -492,6 +494,7 @@ app.MapGet("/api/dashboard", (
 })
 .WithName("GetDashboard");
 
+app.MapMeshEndpoints();
 app.Run();
 
 static DeploymentNode SeedDeploymentTree() => new()
