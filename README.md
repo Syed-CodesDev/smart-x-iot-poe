@@ -1,286 +1,238 @@
-# Smart-X: IoT Mesh Telemetry & Command Orchestrator
+# Smart-X IoT Mesh Ecosystem
 
-**PROG7312 — Portfolio of Evidence — Part 2: Real-Time Processing and Device Management**
-Student: ST10443021 — BCAD0701
+**PROG7312 Final Portfolio of Evidence | ST10443021 | Syed Muhammad Hamza Kazmi**
 
-Smart-X is a .NET 10 Minimal API gateway plus a React dashboard for a fleet of ESP32-class
-nodes: hybrid inverters, battery banks, a breaker, and a hydroponic bay (Moisture Sensor B and
-Pump A). Part 1 built the ingestion gateway and the Vector Anomaly Radar. Part 2 turns it into
-a real-time processing engine: every device packet flows through a FIFO queue, a priority-queue
-alert path, a live device dictionary, a sorted timeline, a duplicate-safe disconnect set and a
-predictive Action Engine.
+Smart-X combines a .NET 10 gateway with a React dashboard for a simulated South African hydroponics, utilities and micro-grid deployment. The final application integrates three working modules: typed telemetry ingestion, real-time command processing, and network topology with historical range queries. The application is a simulation: no ESP32 hardware, paid API or cloud account is required.
 
-**Part 1 YouTube demo**: https://youtu.be/Nxh2SvmQUGM  
-**Part 2 YouTube demo**:   
-**GitHub repository**:   
+Part 3 adds a custom AVL history index, an adjacency-list mesh graph, BFS discovery, a hand-written binary min-heap that drives Prim minimum spanning forests and Dijkstra packet routes, and a depth-first single-point-of-failure analysis that names the relays whose loss would split the mesh. The dashboard can seed 2,000 sensors and 200,000 timestamped readings, fail a relay, display an alternate path, restore it and query a selected sensor's historical interval. Every Part 1 registered sensor appears in the topology; Part 2 disconnect/reconnect state is shared with the graph.
 
----
+## Start here
 
-## 1. How a packet flows (the whole system in one picture)
+1. Extract the archive. Open this directory, which contains this README and `global.json`.
+2. Install the .NET 10 SDK and Node.js 22.12+ (Node 24 is also supported). Use a current browser. The .NET runtime alone cannot compile source.
+3. Follow the two-terminal setup below. A third simulator terminal is optional.
+4. Open http://localhost:5500/topology and click **Seed mesh + history**.
+5. Select MAC `02:00:00:00:00:02`, query a UTC interval, then fail relay `02:00:00:00:00:01` to observe rerouting.
 
-```
- device-simulator.mjs  (or any ESP32 / curl)            React dashboard
-        |  HTTP POST /api/telemetry                          ^  GET /api/dashboard every 2 s
-        v                                                    |
-  TelemetryPipeline.Ingest ──> Part 1 ring buffers (hot window of recent packets)
-        |
-        |-- ReadingClassifier: Normal / Warning / Anomaly
-        |
-        |-- routine ---------> Queue<T> (FIFO) --> TelemetryConsumerService (background)
-        |                                                   |
-        |-- critical (anomaly) ──────────────────────────┐  v
-        |        bypasses the FIFO queue:                 └> DeviceRegistryService
-        |        1) updates the device immediately           Dictionary<mac,DeviceState>       O(1) lookup
-        |        2) raises an alert on the                    SortedDictionary<TimelineKey,..>  chronological timeline
-        |           PriorityQueue (Critical first)            HashSet<mac>                      duplicate-free disconnects
-        v
-  ActionRecommendationEngine reads registry + learns from searches / commands / alerts
-```
+## Restore, compile and test
 
-Nothing has to be clicked for this to work: start the API and the simulator and the dashboard
-fills itself. Critical readings (a power spike, a moisture drop below 20%, a breaker trip) raise
-priority alerts automatically.
-
----
-
-## 2. Solution structure
-
-```
-PROG7312_PART2_ST10443021/                       (repository root: README.md, .gitignore)
-└── PROG7312_PART1_ST10443021/                   (solution folder)
-├── PROG7312_PART1_ST10443021.slnx
-├── docker-compose.yml  Dockerfile               API + dashboard (+ simulator profile)
-├── REFERENCES.md                                IIE Harvard reference list
-├── simulator/device-simulator.mjs               external client that POSTs telemetry like a device
-├── PROG7312_PART1_ST10443021/                   Backend Web API (ASP.NET Core 10 Minimal API)
-│   ├── Models/        TelemetryPacket, InverterLoad, SensorProfile (Part 1) · AlertModels, CommandModels,
-│   │                  DeviceModels, RecommendationModels, ApiContracts (Part 2)
-│   ├── Collections/   TelemetryRingBuffer (Part 1) · TelemetryMessageQueue (Queue<T>) ·
-│   │                  CriticalAlertQueue (PriorityQueue) · CommandHistoryStack (Stack<T>)
-│   ├── Services/      DeviceRegistryService (Dictionary + SortedDictionary + HashSet)
-│   │                  TelemetryPipeline · TelemetryConsumerService (background) · CommandService (issue/undo)
-│   │                  ReadingClassifier · ActionRecommendationEngine · DeviceFleet · Part 1 services
-│   └── Program.cs     endpoint wiring
-├── PROG7312_PART1_ST10443021.Tests/             xUnit tests for the Part 2 structures (see section 8)
-└── frontend-smartx/                             React 19 + Vite + React Router
-    └── src/  App.jsx (routes) · pages/ · components/ · state/ (persistent stores) · hooks/usePolling.js
-```
-
----
-
-## 3. Prerequisites
-
-- [.NET 10 SDK](https://dotnet.microsoft.com/download)
-- [Node.js](https://nodejs.org/) 20 or newer (dashboard and simulator)
-- Optional: Docker Desktop
-
-## 4. Run it (three terminals)
-
-Start every terminal in the **solution folder** (`cd PROG7312_PART1_ST10443021`, the folder that contains `docker-compose.yml`).
-
-**Port note:** the API listens on **http://localhost:5080** everywhere (`dotnet run`, Visual Studio,
-Docker). The dashboard expects exactly that.
+All commands below start at the extracted project root unless a different directory is shown. Paths use forward slashes and work in PowerShell as well as Bash.
 
 ```bash
-# Terminal 1: API
-cd PROG7312_PART1_ST10443021/PROG7312_PART1_ST10443021
-dotnet run
+dotnet restore PROG7312_PART1_ST10443021/PROG7312_PART1_ST10443021.slnx
+dotnet build PROG7312_PART1_ST10443021/PROG7312_PART1_ST10443021.slnx -c Release --no-restore -m:1
+dotnet test PROG7312_PART1_ST10443021/PROG7312_PART1_ST10443021.Tests -c Release -m:1
+```
 
-# Terminal 2: dashboard   ->  http://localhost:5500
-cd frontend-smartx
-npm install
+The solution contains the API and xUnit projects. The React client is compiled with npm separately; it does not require Visual Studio's JavaScript workload.
+
+**Terminal 1 - backend**
+
+```bash
+dotnet run --project PROG7312_PART1_ST10443021/PROG7312_PART1_ST10443021 --no-launch-profile --urls http://localhost:5080
+```
+
+Health: http://localhost:5080/api/health. Interactive API documentation: http://localhost:5080/swagger. Keep this terminal running. All simulation state except uploaded attachment bytes resets when the API stops.
+
+**Terminal 2 - React client**
+
+```bash
+cd PROG7312_PART1_ST10443021/frontend-smartx
+npm ci
 npm run dev
-
-# Terminal 3: virtual device fleet (optional but recommended)
-node simulator/device-simulator.mjs
 ```
 
-Swagger: http://localhost:5080/swagger.
+Open http://localhost:5500. The three menu links are `/ingestion`, `/command-stream` and `/topology`. No sign-in is required for this local assessment simulation.
 
-**Docker alternative:**
+**Client production build and checks**
 
 ```bash
-docker compose up --build                       # API on 5080, dashboard on 5500
-docker compose --profile simulator up --build   # ...plus the device simulator
+npm run lint
+npm run build
+npm run preview
 ```
 
----
+The static build is `frontend-smartx/dist`. Preview defaults to port 5500; stop the development server before starting preview on the same port. Refreshing a client route requires an index.html fallback; the included nginx configuration provides it.
 
-## 5. Navigation and state (Main Menu)
-
-- The menu is built from `GET /api/pillars`, with a built-in fallback so it still renders, with an
-  "API offline" chip, if the API is down.
-- Navigation uses **React Router**: `/ingestion`, `/command-stream`, `/topology` (locked). Back button,
-  deep links and refresh all work; `/` redirects to `/ingestion`.
-- **State survives navigation.** Forms, search filters, the selected chart device, the streak and last
-  results live in module-level stores (`src/state`) rather than inside page components, and are mirrored
-  to `sessionStorage`, so they even survive a refresh.
-- A page only polls while it is on screen, so hidden pages do not keep hitting the API. The only request
-  that runs on every page is a tiny health probe (`GET /api/health`, every 4 s) that drives the offline banner.
-- **Offline handling.** Every request updates one shared connectivity flag. If the API stops, a red
-  *API offline* banner appears on every page, the nav chip turns red, pollers go quiet (no error spam) and the
-  last known data stays on screen. When the API returns, a green *Connection restored* banner shows and
-  every page refreshes immediately.
-- **Filters live in the address bar** (`/command-stream?status=Anomaly&q=pump`) as well as `sessionStorage`,
-  so F5, a bookmark or a duplicated tab keeps them.
-
-**Test it:** on Command Stream type `pump` in the search box and pick a status filter, switch to
-Ingestion, half-fill the sensor form, press the browser Back button, and return. The filter, the
-form and the data are all still there. Press F5: you stay on the same page with the filters kept (and see them in the address bar).
-
----
-
-## 6. Testing the Part 2 data structures (explicit steps)
-
-Open **Real-Time Command Stream & History** (`/command-stream`). Start the simulator, or click
-**Seed mock devices** first.
-
-### Queue\<T\>: FIFO telemetry
-1. Click **Pause consumer** (stops the background drain so you can see the queue).
-2. Click **Send 25** (server-generated packets that go through the same `POST /api/telemetry` path).
-   *FIFO backlog* rises and the waiting packets are listed oldest first. Critical packets in the batch
-   do not appear here because they bypass the queue.
-3. Click **Process next** repeatedly. The first packet listed (the oldest) is always the one processed.
-4. Click **Resume consumer**: the background service drains the rest.
-5. **Load test 1,000** shows 1,000 packets ingested with the elapsed milliseconds in the notice bar.
-
-### PriorityQueue: simulating a high-priority alert
-1. In **Critical Alert Priority Queue** pick a device, set *Low*, type a message, **Raise manual alert**.
-   Do the same for *Medium*, then finally for *Critical*.
-2. The list shows the **Critical alert first** even though it was raised last (equal severities stay in arrival order).
-3. **Automatic path:** click **Inject device fault** with a device selected (for example *Inverter Array 01*).
-   The packet is a real power spike; the response says `route: CriticalBypass`. The device turns
-   **Anomaly** immediately and an automatic Critical alert appears. Inject it again: the duplicate is
-   blocked (*Duplicate alerts blocked* increases) until the first one is processed.
-4. **Process most urgent** removes the top alert and moves it to *Recently processed*.
-
-From the command line (the same thing a device does):
-```bash
-curl -X POST http://localhost:5080/api/telemetry -H "Content-Type: application/json" \
-  -d '{"deviceMacAddress":"3A:1F:9C:22:B0:01","deploymentLocation":"Inverter Array 01","category":"PowerConsumption","metricName":"ActiveDrawWatts","unit":"W","valueType":"Int","intValue":3900}'
-```
-
-### Stack\<T\>: override history and a real Undo
-1. In **Manual Override Console** choose *Pump A*, command `TogglePump`, **Issue Override**. The device
-   row shows the chip `TogglePump: ON`. Issue it again: `OFF`. Then issue `SetValveState` with parameter `Closed`.
-2. The history list shows the newest command on top, marked **Next to undo**.
-3. Click **Undo Last**: the valve chip disappears. Undo again: the pump returns to `ON`, then to no override.
-   Undo restores the saved snapshot, and the sensor status (for example an *Anomaly*) is never changed by an override.
-4. `EmergencyShutdownAll` on `*` switches every device off in one command, and one Undo reverses all of it.
-
-### Dictionary: O(1) device cache and search
-1. Use **Category**, **Alert state** and the search box. Results update live and **stay applied** while the
-   dashboard refreshes; **Clear filters** resets them.
-2. `GET /api/devices/3A:1F:9C:22:B0:22` (Swagger) is the direct keyed lookup.
-
-### SortedDictionary: timeline graph
-Pick a device in **Sensor Timeline Graph**: a line chart of its readings, drawn from the server's
-`SortedDictionary` in ascending order with no client-side sorting. Dashed lines are the warning and
-critical limits. **Sorted Event Timeline** lists every reading and every command or undo, newest first.
-
-### HashSet: duplicate-free disconnects
-1. Click **Flag disconnect** on a device, then call `POST /api/nodes/disconnected/{mac}` twice in Swagger:
-   `wasNewDisconnect` is `true` once, then `false`. The node is listed once.
-2. **Mark reconnected** clears the flag *and* sets the device back to Normal.
-3. A node that stops reporting for 120 seconds (`Smartx:HeartbeatTimeoutSeconds`, 0 disables it) is
-   flagged automatically. Try `DROPOUT_RATE=0.05 node simulator/device-simulator.mjs`.
-
-### Predictive Action and Recommendation Engine
-The engine mixes three sources and ranks them with a priority queue:
-
-| Kind | How it works | Shown as |
-|---|---|---|
-| Suggested Action | A Markov-style transition table learned from searches, commands and alerts, weighted by recency and distance. Context also includes the alerts currently active on the fleet. | "Suggested Action" with confidence and an *Apply* button |
-| Trend Forecast | Least-squares line over each sensor's last readings. If it is heading for a critical limit with a good fit, it projects the minutes remaining. | "Trend Forecast" |
-| Automated Insight | Devices already Warning, Anomaly or Disconnected. | "Automated Insight" |
-
-**Test the brief's own example (moisture drop, then Pump A):**
-1. Click **Demo: learn "moisture alert → Pump A"**. This teaches the engine four repetitions of
-   *critical moisture alert → search "pump a" → TogglePump on Pump A* and injects a real critical moisture drop.
-2. Without searching anything, the panel now shows an Automated Insight for Moisture Sensor B **and** the
-   suggestions *Search for "pump a"* and *Run TogglePump on Hydroponic Bay / Pump A*, with confidence values.
-3. **Search this** fills the search box; **Prefill command** fills the console and scrolls to it (it never runs a command by itself).
-4. **Dynamic confidence:** press **Search** for `pump a` three or four more times. The *Run TogglePump* confidence
-   rises (about 31% → 39% → 48% → 52%) because each search reinforces *search → command*. The *Search for "pump a"*
-   suggestion disappears once you have just done it (the engine never suggests the step you just took).
-   The demo button can be pressed repeatedly; the suggestions stay.
-
-**Test trend forecasting:** run the simulator for about a minute. Battery Bank A drains steadily and a
-*Trend Forecast* appears such as "BatterySoC on Battery Bank A is heading for critical ... about N min".
-
----
-
-## 7. Endpoints
-
-| Method | Route | Purpose |
-|---|---|---|
-| POST | `/api/telemetry` | **Device entry point.** Ingest one packet (FIFO queue or critical bypass) |
-| POST | `/api/telemetry/bulk` | Ingest an array of packets |
-| GET | `/api/telemetry/recent` | Part 1 ring-buffer snapshot |
-| GET | `/api/telemetry/queue/status` | FIFO depth and next packets |
-| POST | `/api/telemetry/queue/process-next` · `pause` · `resume` | Manual drain / pause / resume the consumer |
-| POST | `/api/alerts/critical` | Raise a manual alert |
-| POST | `/api/alerts/critical/process-next` | Dequeue the most urgent alert |
-| GET | `/api/alerts/critical/preview` | Priority-ordered alerts and recently processed |
-| POST | `/api/commands/override` · `/api/commands/undo` | Push / pop the override Stack |
-| GET | `/api/commands/history` | Stack contents, newest first |
-| GET | `/api/devices` · `/api/devices/{mac}` · `/api/devices/search` | Dictionary lookups and filters |
-| GET | `/api/devices/timeline` | SortedDictionary log (`mac`, `metric`, `take`, `ascending`, `numericOnly`) |
-| POST | `/api/devices/seed` | One reading per simulated device through the pipeline |
-| GET/POST | `/api/nodes/disconnected` · `/api/nodes/disconnected/{mac}` · `/api/nodes/reconnect/{mac}` | HashSet |
-| POST/GET | `/api/recommendations/search` · `/api/recommendations` · `/api/recommendations/train-demo` | Engine |
-| POST | `/api/simulate/load?count=` · `/api/simulate/fault` | Load test and fault injection |
-| GET | `/api/system/stats` · `/api/dashboard` · `/api/health` | Counters; the one-call dashboard snapshot; liveness probe |
-| GET | `/api/pillars`, `/api/sensors`, `/api/radar`, `/api/power/aggregate`, `/api/deployment/*` | Part 1 |
-
----
-
-## 8. Unit tests
+**Terminal 3 - optional live device simulator (start at project root)**
 
 ```bash
-dotnet test PROG7312_PART1_ST10443021.Tests
+node PROG7312_PART1_ST10443021/simulator/device-simulator.mjs
 ```
-They cover FIFO order, queue back-pressure, priority ordering and tie-breaking, alert de-duplication,
-the classifier, HashSet duplicate safety, reconnect, timeline ordering, Undo (LIFO and snapshot
-restore), the critical-bypass path, the engine's learned suggestion, and that the demo always yields the
-Insight, the Search and the Command suggestion (so the *Prefill command* button exists) with confidence that rises.
 
----
+This existing Part 2 fleet posts HTTP telemetry every few seconds. It is separate from the Part 3 seed fleet: real packets and processed simulation packets share the AVL archive, but historical backfill does not generate live alerts or increment live reading counters.
 
-## 9. IoT design notes
+## Docker alternative
 
-- **Device model.** Nodes publish typed values (floats such as soil moisture and voltage, integers such as
-  wattage and state of charge, booleans such as valve and breaker state). `TelemetryPacket<T>` keeps those
-  as true value types, with no boxing.
-- **Protocol.** ESP32 firmware commonly publishes over MQTT (OASIS, 2019; Espressif Systems, 2026).
-  This PoE gateway exposes HTTP POST, and the simulator sends over a real network connection, but it is
-  **not** an MQTT client. The payload (mac, location, metric, unit, typed value) is the same shape an
-  MQTT topic like `smartx/<site>/<mac>/telemetry` would carry, so adding an MQTT subscriber that calls
-  `TelemetryPipeline.Ingest` is the natural next step.
-- **Back-pressure.** The FIFO queue is bounded (10,000). When full, the API returns **503** so a device
-  can retry, instead of the gateway running out of memory.
-- **Heartbeat.** Silence is a fault signal in IoT. A node that misses its heartbeat is added to the
-  disconnected HashSet once, however many sweeps run.
-- **Thresholds.** `MetricProfiles` holds the safe bands (230V bus bar, 3000W inverter draw, moisture 20%,
-  battery 15%, and so on) in one place; the same bands drive classification, alerts and trend forecasts.
+Install Docker Desktop with Linux containers, then run:
 
----
+```bash
+cd PROG7312_PART1_ST10443021
+docker compose up --build
+# Optional live simulator:
+docker compose --profile simulator up --build
+# Stop containers:
+docker compose down
+```
 
-## 10. References
+API: port 5080. Dashboard: port 5500. The simulator's API_URL uses the Compose service name; the browser's VITE_API_URL uses localhost. Uploaded bytes are held outside the web root in `/app/Data/uploads` through the named `smartx-uploads` volume. Docker source/configuration is included; container execution was not available during this verification run. The native .NET/npm path was executed.
 
-`REFERENCES.md` holds the IIE Harvard reference list. In-text citations (for example *Microsoft, 2026g*)
-sit in the XML-doc and code comments directly above the class or method they support.
+## Configuration
 
-## 11. Version control
+| Setting | Default | Purpose |
+| --- | --- | --- |
+| `ASPNETCORE_URLS` or `--urls` | `http://localhost:5080` in run command | Gateway listen address |
+| `VITE_API_URL` | `http://localhost:5080` | Browser-visible API URL; set before building |
+| `Smartx__HeartbeatTimeoutSeconds` | 120 | Flag live devices that stop reporting; 0 disables sweeps |
+| Simulator `API_URL` | `http://localhost:5080` | Destination for HTTP telemetry |
+| Simulator `INTERVAL_MS` | 2000 | Device publication interval |
 
-Committwd the work in small, descriptive steps so the history shows the build-up, for example:
-`feat(queue): add bounded thread-safe FIFO queue`, `feat(pipeline): route critical packets around the queue`,
-`fix(ui): keep search filters across polls`.
+PowerShell example: `$env:VITE_API_URL="http://192.168.1.20:5080"` before `npm run dev` or `npm run build`. Bash example: `VITE_API_URL=http://192.168.1.20:5080 npm run dev`. For phone/LAN testing, bind the API with `--urls http://0.0.0.0:5080`, run Vite with `npm run dev -- --host 0.0.0.0`, use the PC's LAN IP in the browser API URL and permit those ports in the local firewall.
 
-## 12. Known scope and limits
+## Use the complete application
 
-- State is in memory; restarting the API resets it.
-- Encrypted uploads (Part 1) store demo keys next to the ciphertext. That is for the PoE only; use a secrets
-  store such as Azure Key Vault in production. Uploaded files are now git-ignored.
-- The simulator uses HTTP, not MQTT (see section 9).
-- Pillar 3 (Network Topology & Mesh Routing) is unlocked in the final PoE.
+### 1. Sensor ingestion and telemetry
+
+Register a sensor MAC/identifier, location and category. Submit a float, integer or Boolean reading using exactly one matching typed value. The existing recent buffers, raw jagged-array batch processor, recursive deployment validation, operator-overloaded inverter aggregate, radar and encrypted attachment upload remain available. The new sensor is also searchable in the command stream and visible as isolated in topology until its wireless links are configured.
+
+### 2. Real-time command stream and history
+
+Seed the existing live fleet or run the external simulator. Normal telemetry enters the FIFO queue; the hosted consumer processes it. Critical faults bypass that backlog and update the registry immediately while raising a prioritised alert. Pause, process-next and resume controls demonstrate FIFO behaviour. Issue a manual override, inspect the stack history and undo it. Search, recommendations and disconnect/reconnect controls use the same registry as the topology.
+
+### 3. Network topology and mesh routing
+
+- Seed the default 100 sensors with 250 readings each, or use the 2,000-sensor load button. Seed requests are additive, so restart the API for repeatable empty-state totals. Request bounds are 4-2,000 sensors, 1-2,000 readings per sensor, at most 400,000 seed readings per call.
+- Blue edges represent the Prim minimum spanning backbone; gold edges represent the selected source's Dijkstra route. Grey lines are candidate wireless links. Red crossed nodes are offline; amber nodes are online but unreachable from the selected root.
+- Select or paste a MAC. The route lists each hop to the gateway. Select any node as the BFS traversal root to explore its connected component. The display subnet filter changes only the drawing, not the routing calculation.
+- Select a relay and choose **Fail selected node**. Its incident edges become ineligible immediately. If another path exists, the next snapshot uses it. Restore the relay to make its links eligible again. A disconnected gateway or a cut partition shows as unreachable.
+- Query the selected sensor with **From (UTC)** and **To (UTC)**, optionally specifying `SoilMoisture`, `ActiveDrawWatts` or `ValveState`. The query displays tree height, visited nodes and elapsed time. Next-page cursors preserve equal timestamps. Editing controls does not change the submitted query until Query is pressed.
+- The **Single points of failure** list names online relays whose loss would split part of the mesh (dashed ring on the drawing). Click an entry to select it. A ring-plus-chord seed has none; link a new sensor through one neighbour and that neighbour appears.
+- Type or paste a full MAC into the tracker; the selection applies when the text matches a known identifier, so half-typed text never produces an error.
+- Link a newly registered sensor to an existing node with a positive energy cost. Update or remove a link to test the topology. All costs are relative simulation inputs, not measured joules or RSSI readings.
+
+A maximum of 180 vertices is drawn to keep SVG interaction usable. All vertices are still selectable by MAC and participate in routing, reachability, MST and history queries. Known routes are prioritised in the drawing but long paths can exceed the view cap. The ordered route text remains complete.
+
+## Data structures and efficiency
+
+| Structure | Actual role | Complexity / bound |
+| --- | --- | --- |
+| Generic ring buffers | Part 1 recent float/int/bool windows | O(1) append; 200 per type |
+| FIFO Queue | Part 2 routine ingestion and backpressure | O(1) enqueue/dequeue; 10,000 pending |
+| PriorityQueue | Part 2 critical alerts that bypass the FIFO queue | Heap enqueue/dequeue O(log n) |
+| Custom `MinHeap` | Part 3 Prim and Dijkstra frontiers (hand-written array binary heap) | O(log n) enqueue/dequeue, O(1) peek |
+| Stack | Manual command undo | O(1) push/pop |
+| Dictionary / HashSet | MAC lookup, per-MAC tree lookup, outage deduplication | Expected O(1) |
+| Custom AVL tree | Part 3 timestamp+sequence archive per sensor | O(log n) insert/delete; O(log n+k) range |
+| Adjacency list | Weighted undirected candidate links | O(V+E) memory |
+| BFS | Active connected component and parent hops | O(V+E) |
+| Lazy Prim forest | Minimum total backbone cost; disconnected components explicit | O(V+E log E) including isolated vertices |
+| DFS lowpoints | Single points of failure (articulation points) in the active mesh | O(V+E), iterative |
+| Heap Dijkstra | Least-cost individual packet route | O((V+E) log E), positive costs |
+
+For range queries, k is the number of inspected entries inside the time interval, not necessarily returned records when a metric filter rejects readings. A narrow timestamp query prunes irrelevant subtrees. The global archive holds at most 500,000 records; eviction removes the oldest arrival from its AVL tree. This is an in-memory demonstration archive with a documented retention policy, not a persistent database. UTC event timestamps are frozen before queueing; archive writes occur when readings are actually processed.
+
+```csharp
+// Services/TelemetryHistoryService.cs: one sensor, inclusive bounds.
+var result = tree.Range(low, high, take + 1, r =>
+    string.IsNullOrWhiteSpace(metric) ||
+    r.MetricName.Equals(metric, StringComparison.OrdinalIgnoreCase));
+```
+
+```csharp
+// Services/MeshGraph.cs: Prim frontier using the custom MinHeap, cheapest candidate first.
+heap.Enqueue(new MeshEdge(id, to, cost), (cost, order++));
+// Obsolete crossing edges are discarded after extraction.
+if (visited.Contains(edge.To)) continue;
+chosen.Add(edge);
+Visit(edge.To);
+```
+
+The excerpts focus on the relevant operations; see the full methods for cursor checks and disconnected-component handling. An MST minimises the sum of selected backbone edges. It does not necessarily minimise an individual source-to-gateway path. Both routes are displayed so the simulation teaches the distinction correctly (Sedgewick and Wayne, 2011). AVL rotations maintain balanced height after insertion and retention eviction (NIST, n.d.). The heap is the hand-written `Collections/MinHeap.cs`; the benchmark compares it with .NET's PriorityQueue (Microsoft, 2026h).
+
+## Code structure
+
+| Path from project root | Responsibility |
+| --- | --- |
+| `README.md`, `REFERENCES.md`, `global.json` | Setup, citations and .NET SDK selection |
+| `PROG7312_PART1_ST10443021/PROG7312_PART1_ST10443021.slnx` | Backend and tests solution |
+| `PROG7312_PART1_ST10443021/PROG7312_PART1_ST10443021/Program.cs` | DI registrations and Parts 1/2 endpoints; maps Part 3 endpoints |
+| Backend `Collections/AvlTree.cs` | Insert, delete, four rotation cases, pruned range, invariant audit |
+| Backend `Services/TelemetryHistoryService.cs` | Per-MAC AVL index, bounded archive, timestamp cursor pages |
+| Backend `Collections/MinHeap.cs` | Hand-written array binary min-heap with sift-up/sift-down and an invariant audit |
+| Backend `Services/MeshGraph.cs` | Adjacency lists, BFS, heap Prim forest, heap Dijkstra, backbone routes and DFS critical relays |
+| Backend `Services/MeshService.cs` | Shared registry integration, seed, topology snapshots, link/status mutations |
+| Backend `Services/MeshEndpoints.cs` | Validated topology/history HTTP API |
+| Backend `Services/TelemetryPipeline.cs` | Typed validation, FIFO/critical paths, processed history integration |
+| Backend `Models/` | Typed packets, sensors, commands, alerts and shared API DTOs |
+| `PROG7312_PART1_ST10443021/PROG7312_PART1_ST10443021.Tests/` | Part 2 regressions plus AVL, heap, graph (cross-checked against Kruskal, Floyd-Warshall and brute force) and pipeline/history tests |
+| `PROG7312_PART1_ST10443021/frontend-smartx/src/App.jsx` | All three active page routes |
+| Client `pages/TopologyPage.jsx`, `pages/topology.css` | Interactive topology and historical query dashboard |
+| Client `components/`, `hooks/`, `state/` | Existing UI, abortable polling and shared connection state |
+| `PROG7312_PART1_ST10443021/simulator/device-simulator.mjs` | Existing external HTTP device fleet |
+| `scripts/api-smoke.mjs`, `scripts/Benchmarks/` | Reproducible API checks and scaling measurements |
+| `.github/workflows/verify.yml` | Backend tests, client lint/build and test-result upload |
+| `docs/` | Implementation, completion, recommendations, feedback ledger, rubric, demo and PDF report |
+| `docs/evidence/` | Actual test results, API checks, benchmark JSON and source Git history extract |
+
+The original Part 1 project names are retained to preserve namespaces and project references. They do not restrict the application to Part 1 functionality.
+
+## Part 3 API
+
+| Method and path | Purpose |
+| --- | --- |
+| `GET /api/mesh/?source=MAC&gateway=MAC` | Graph, BFS, forest, selected route and backbone route |
+| `POST /api/mesh/seed` | JSON `{ "nodes": 100, "readingsPerNode": 250 }` |
+| `POST /api/mesh/nodes/{id}/status` | JSON `{ "online": false }` or true |
+| `PUT /api/mesh/links` | JSON `{ "from": "MAC1", "to": "MAC2", "cost": 1.2 }` |
+| `DELETE /api/mesh/links?from=MAC1&to=MAC2` | Remove a candidate wireless edge |
+| `GET /api/mesh/history?mac=MAC&from=ISO&to=ISO&take=100` | Inclusive UTC history query; optional metric |
+
+When `hasMore` is true, append returned `nextTicks` as `afterTicks` and `nextSequence` as `afterSequence` while keeping the MAC, range and metric unchanged. Ticks are JSON strings because .NET tick counts exceed JavaScript's exact integer range. Bounds with an explicit UTC `Z` or offset avoid ambiguity. Page size must be 1-1,000. Unknown source/root returns 404; invalid input returns 400. A known sensor with no stored history returns an empty page.
+
+## Reproduce validation and measurements
+
+Use a fresh API process before the smoke script: it intentionally seeds data and changes simulated state.
+
+```bash
+node scripts/api-smoke.mjs
+dotnet run -c Release --project scripts/Benchmarks
+```
+
+The evidence folder records actual checks and host-specific measurements. The benchmark uses deterministic data; timing depends on JIT, hardware and process load. Read `docs/VALIDATION.md` for the exact verification scope and limitations. The GitHub Actions workflow runs these checks on every push (GitHub, n.d.).
+
+## Troubleshooting
+
+| Symptom | Resolution |
+| --- | --- |
+| `dotnet` not found or target framework unsupported | Install .NET 10 SDK; reopen the terminal; run `dotnet --info` |
+| npm engine error | Use Node 22.12+; run npm ci in frontend-smartx |
+| `npm ci` reports missing lockfile | Change into the frontend-smartx directory; do not run it at project root |
+| API offline banner | Keep backend running on port 5080; check /api/health and VITE_API_URL |
+| Port already in use | Stop the old process or change both server address and client API URL |
+| Network is empty except gateway | Click Seed mesh + history or register a sensor and add its links |
+| Sensor has no history | Select its MAC, widen the UTC interval, process paused FIFO entries, or seed history |
+| No route after node failure | Check offline gateway/partition; restore a node or add a viable alternate link |
+| Seed totals keep growing | Seeding is additive; restart the API for clean-state counts |
+| History older than retained window disappears | The archive evicts oldest arrivals after 500,000 records |
+
+## Assessment documents and submission
+
+Read `docs/RUBRIC_MAPPING.md` for implementation evidence; `docs/IMPLEMENTATION_REPORT.md`, `docs/PROJECT_COMPLETION_REPORT.md` and `docs/TECHNOLOGY_RECOMMENDATIONS.md` provide the reports. `docs/FEEDBACK_UPDATES.md` separates inherited Part 2 fixes from final PoE work and records the exact Part 1/Part 2 feedback provided on 12 November 2026. `docs/DEMO_SCRIPT.md` gives the recording sequence.
+
+The repository is `https://github.com/EMGPPT/prog7312-2026-poe-st10443021`. `docs/evidence/git-history.txt` is an extract of its commit history from Part 2.
+
+## Demo video
+
+YouTube demonstration: _add the link here after uploading_ (recording sequence in `docs/DEMO_SCRIPT.md`).
+
+## Scope and references
+
+This local simulation intentionally has no authentication and permissive development CORS. Do not expose actuator-control endpoints directly to the public Internet. Historical state is not persisted; link weights are not calibrated physical energy. Attachments are encrypted outside static hosting, but demo keys remain alongside their ciphertext and must move to a vault for a real deployment.
+
+Code comments use IIE Harvard in-text citations where externally sourced algorithms or framework patterns are discussed. The complete IIE Harvard reference list for Parts 1 to 3 is in [REFERENCES.md](REFERENCES.md). Mesh terminology and self-healing are grounded in Espressif's documentation; my Prim/Dijkstra model is a simulation, not protocol firmware (Espressif Systems, n.d.a).
+
+## Lecturer feedback revision - 12 November 2026
+
+Part 1 received **"No Feedback"**. Part 2 praised the purposeful data structures on real request paths, true Stack undo with per-device snapshots and a bounded FIFO feeding a background consumer. I kept those behaviours and made them easier to inspect (IIE, 2026).
+
+The command history now expands to show each saved device state that Undo restores. The FIFO panel shows its bounded capacity and running/paused consumer state. Five additional tests check independent prior states, LIFO restoration, unaffected devices, rejected commands and automatic hosted processing. See docs/FEEDBACK_UPDATES.md for the exact feedback and response; collection/hosting references are in REFERENCES.md (Microsoft, 2026k; Microsoft, 2026n; Microsoft, 2026g).
