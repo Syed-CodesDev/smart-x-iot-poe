@@ -14,7 +14,8 @@ public sealed record TelemetryIngestRequest(
     TelemetryValueType ValueType,
     float? FloatValue,
     int? IntValue,
-    bool? BoolValue);
+    bool? BoolValue,
+    DateTimeOffset? TimestampUtc = null);
 
 public sealed record CommandOverrideRequest(string DeviceMacAddress, CommandType Type, string? Parameter);
 
