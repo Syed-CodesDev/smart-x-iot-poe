@@ -1,4 +1,4 @@
-﻿using PROG7312_PART1_ST10443021.Models;
+using PROG7312_PART1_ST10443021.Models;
 using System.Security.Cryptography;
 
 namespace PROG7312_PART1_ST10443021.Services
@@ -8,7 +8,7 @@ namespace PROG7312_PART1_ST10443021.Services
     /// configuration/log files, using the IFormFile buffered-upload model
     /// (Microsoft, 2026d). Files are AES-encrypted at rest under a per-file
     /// random key/IV pair using the .NET Aes class (Microsoft, 2026e), persisted
-    /// alongside the ciphertext for this demo/PoE scope only - a production
+    /// outside the static web root alongside the ciphertext for this demo/PoE scope only - a production
     /// deployment would keep keys in a vault, not on disk.
     /// </summary>
     public sealed class FileUploadService
@@ -19,7 +19,7 @@ namespace PROG7312_PART1_ST10443021.Services
 
         public FileUploadService(IWebHostEnvironment env)
         {
-            _uploadsRoot = Path.Combine(env.ContentRootPath, "wwwroot", "uploads");
+            _uploadsRoot = Path.Combine(env.ContentRootPath, "Data", "uploads");
             Directory.CreateDirectory(_uploadsRoot);
         }
 
