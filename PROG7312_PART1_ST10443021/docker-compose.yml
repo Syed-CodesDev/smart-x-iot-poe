@@ -13,7 +13,7 @@ services:
       - ASPNETCORE_URLS=http://0.0.0.0:5080
       - Smartx__HeartbeatTimeoutSeconds=120
     volumes:
-      - smartx-uploads:/app/wwwroot/uploads
+      - smartx-uploads:/app/Data/uploads
 
   smartx-web:
     build:
