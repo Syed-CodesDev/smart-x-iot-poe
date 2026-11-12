@@ -20,7 +20,7 @@ import TimelinePanel from "../components/TimelinePanel.jsx";
 // One poll of GET /api/dashboard (instead of seven separate requests) refreshes
 // everything every 2 seconds. The current filters are part of that request, so the
 // server applies them on every refresh and a search is never wiped by the next
-// poll (marking-report fix). All state is in commandStore, so it survives
+// poll. All state is in commandStore, so it survives
 // navigating to another pillar, and polling stops while this page is not mounted.
 // The filters are also written into the address (?status=Anomaly&q=pump) so F5, a bookmark or a
 // duplicated tab reopens the page with them already applied.
