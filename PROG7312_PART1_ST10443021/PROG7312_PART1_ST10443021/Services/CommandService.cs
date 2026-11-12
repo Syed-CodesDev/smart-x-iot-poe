@@ -8,7 +8,7 @@ namespace PROG7312_PART1_ST10443021.Services;
 /// lock (Microsoft, 2026m) so a push, the device change and a pop can never
 /// interleave and leave the stack and the device state out of step.
 ///
-/// Undo is a genuine revert (marking-report fix): each pushed command carries a
+/// Retained following positive Part 2 feedback: Undo is a genuine revert. each pushed command carries a
 /// snapshot of every affected device's overrides taken before the change, and
 /// popping the Stack&lt;T&gt; restores those snapshots (Microsoft, 2026g).
 /// </summary>

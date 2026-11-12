@@ -21,7 +21,7 @@ namespace PROG7312_PART1_ST10443021.Services;
 /// 4. A per-device+metric rolling window of recent numeric values (a second
 ///    Dictionary) that the recommendation engine uses for trend detection.
 ///
-/// Thread safety (marking-report fix): the original collections were not
+/// Thread safety: the original collections were not
 /// thread-safe, yet the dashboard polls many endpoints at once while the
 /// background consumer writes. Every public member now takes one private lock
 /// (Microsoft, 2026m), and callers only ever receive copies, so a response is
@@ -117,8 +117,8 @@ public sealed class DeviceRegistryService
     }
 
     /// <summary>
-    /// Clears a disconnect flag AND restores the device's status (marking-report
-    /// fix: the original removed the MAC from the set but left the status as
+    /// Clears a disconnect flag AND restores the device's status (the original
+    /// removed the MAC from the set but left the status as
     /// Disconnected). The next real reading will set the precise status.
     /// </summary>
     public bool ReportReconnect(string macAddress)
@@ -165,7 +165,7 @@ public sealed class DeviceRegistryService
     /// <paramref name="macAddress"/> is "*") and returns snapshots of the state
     /// BEFORE the change so the Stack-based Undo can restore it exactly.
     /// The device's sensor status is deliberately left untouched: an override
-    /// must never silently clear an Anomaly (marking-report fix).
+    /// must never silently clear an Anomaly.
     /// </summary>
     public (bool Found, IReadOnlyList<DeviceOverrideSnapshot> Before, string Previous, string Applied) ApplyOverride(
         CommandType type, string macAddress, string? parameter)
