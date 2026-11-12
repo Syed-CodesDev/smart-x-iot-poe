@@ -5,6 +5,7 @@ import NavBar from "./components/NavBar.jsx";
 import ConnectionBanner from "./components/ConnectionBanner.jsx";
 import IngestionPage from "./pages/IngestionPage.jsx";
 import CommandStreamPage from "./pages/CommandStreamPage.jsx";
+import TopologyPage from "./pages/TopologyPage.jsx";
 import PlaceholderPage from "./pages/PlaceholderPage.jsx";
 import { api } from "./api.js";
 import { usePolling } from "./hooks/usePolling.js";
@@ -14,7 +15,7 @@ import { useStore } from "./state/store.js";
 // Top-level layout and routes (React Router, 2026).
 //   /ingestion       Pillar 1: Micro-Grid Ingestion & Telemetry   (Part 1)
 //   /command-stream  Pillar 2: Real-Time Command Stream & History (Part 2)
-//   /topology        Pillar 3: Network Topology & Mesh Routing    (final PoE, locked)
+//   /topology        Pillar 3: Network Topology & Mesh Routing    (final PoE, active)
 // Each page owns its polling while mounted, and all page state lives in
 // module-level stores (src/state), so navigating between pillars keeps
 // forms, filters and results intact without keeping hidden pages running.
@@ -41,7 +42,7 @@ export default function App() {
                 <Route path="/command-stream" element={<CommandStreamPage />} />
                 <Route
                     path="/topology"
-                    element={<PlaceholderPage title="Network Topology & Mesh Routing" message="This pillar is unlocked in the final PoE." />}
+                    element={<TopologyPage />}
                 />
                 <Route
                     path="*"

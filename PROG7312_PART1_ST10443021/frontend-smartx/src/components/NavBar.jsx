@@ -6,13 +6,13 @@ import { useStore } from "../state/store.js";
 
 // The 3-pillar menu. The list comes from GET /api/pillars, but a built-in copy
 // is used as a fallback, so the menu still renders when the API is offline
-// (marking-report fix: previously the whole menu vanished). The chip reads the shared
+// (an earlier version lost the whole menu when the API was down). The chip reads the shared
 // connectivity flag (see api.js), so it matches the banner exactly. The pillar list itself
 // almost never changes, so it is fetched once and again on reconnect, not on a timer.
 const FALLBACK_PILLARS = [
     { id: 1, title: "Micro-Grid Ingestion & Telemetry", active: true, route: "/ingestion" },
     { id: 2, title: "Real-Time Command Stream & History", active: true, route: "/command-stream" },
-    { id: 3, title: "Network Topology & Mesh Routing", active: false, route: "/topology" },
+    { id: 3, title: "Network Topology & Mesh Routing", active: true, route: "/topology" },
 ];
 
 export default function NavBar() {
