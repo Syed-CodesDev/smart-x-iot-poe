@@ -1,0 +1,75 @@
+{
+  "runAt": "2026-11-12T07:49:42.9171722+00:00",
+  "runtime": "10.0.15",
+  "os": "Unix 6.18.44.378",
+  "trees": [
+    {
+      "entries": 1000,
+      "height": 10,
+      "balanced": true,
+      "returned": 10,
+      "visited": 17,
+      "meanQueryMicroseconds": 0.7895
+    },
+    {
+      "entries": 10000,
+      "height": 14,
+      "balanced": true,
+      "returned": 10,
+      "visited": 21,
+      "meanQueryMicroseconds": 0.4878
+    },
+    {
+      "entries": 100000,
+      "height": 17,
+      "balanced": true,
+      "returned": 10,
+      "visited": 24,
+      "meanQueryMicroseconds": 0.4522
+    }
+  ],
+  "heaps": [
+    {
+      "entries": 10000,
+      "customHeapMs": 5.8362,
+      "frameworkPriorityQueueMs": 6.1289,
+      "sameResult": true
+    },
+    {
+      "entries": 100000,
+      "customHeapMs": 59.5996,
+      "frameworkPriorityQueueMs": 62.4904,
+      "sameResult": true
+    },
+    {
+      "entries": 500000,
+      "customHeapMs": 380.7286,
+      "frameworkPriorityQueueMs": 359.1526,
+      "sameResult": true
+    }
+  ],
+  "graphs": [
+    {
+      "sensorNodes": 100,
+      "vertices": 101,
+      "edges": 203,
+      "mstEdges": 100,
+      "components": 1,
+      "criticalRelays": 0,
+      "computeMs": 12.3841,
+      "seedMs": 30.1887
+    },
+    {
+      "sensorNodes": 1000,
+      "vertices": 1001,
+      "edges": 2003,
+      "mstEdges": 1000,
+      "components": 1,
+      "criticalRelays": 0,
+      "computeMs": 3.5956,
+      "seedMs": 33.624
+    },
+    {
+      "sensorNodes": 2000,
+      "vertices": 2001,
+      "edges": 40

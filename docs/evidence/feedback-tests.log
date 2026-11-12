@@ -1,0 +1,33 @@
+
+Welcome to .NET 10.0!
+---------------------
+SDK Version: 10.0.100
+
+Telemetry
+---------
+The .NET tools collect usage data in order to help us improve your experience. It is collected by Microsoft and shared with the community. You can opt-out of telemetry by setting the DOTNET_CLI_TELEMETRY_OPTOUT environment variable to '1' or 'true' using your favorite shell.
+
+Read more about .NET CLI Tools telemetry: https://aka.ms/dotnet-cli-telemetry
+
+----------------
+Installed an ASP.NET Core HTTPS development certificate.
+To trust the certificate, run 'dotnet dev-certs https --trust'
+Learn about HTTPS: https://aka.ms/dotnet-https
+
+----------------
+Write your first app: https://aka.ms/dotnet-hello-world
+Find out what's new: https://aka.ms/dotnet-whats-new
+Explore documentation: https://aka.ms/dotnet-docs
+Report issues and find source on GitHub: https://github.com/dotnet/core
+Use 'dotnet --help' to see available commands or visit: https://aka.ms/dotnet-cli
+--------------------------------------------------------------------------------------
+  Determining projects to restore...
+  Restored /workspace/scratch/5c7ecb444134/feedback_revision/SmartX_Final_PoE/PROG7312_PART1_ST10443021/PROG7312_PART1_ST10443021/PROG7312_PART1_ST10443021.csproj (in 33.64 sec).
+  Restored /workspace/scratch/5c7ecb444134/feedback_revision/SmartX_Final_PoE/PROG7312_PART1_ST10443021/PROG7312_PART1_ST10443021.Tests/PROG7312_PART1_ST10443021.Tests.csproj (in 39.48 sec).
+  PROG7312_PART1_ST10443021 -> /workspace/scratch/5c7ecb444134/feedback_revision/SmartX_Final_PoE/PROG7312_PART1_ST10443021/PROG7312_PART1_ST10443021/bin/Release/net10.0/PROG7312_PART1_ST10443021.dll
+  PROG7312_PART1_ST10443021.Tests -> /workspace/scratch/5c7ecb444134/feedback_revision/SmartX_Final_PoE/PROG7312_PART1_ST10443021/PROG7312_PART1_ST10443021.Tests/bin/Release/net10.0/PROG7312_PART1_ST10443021.Tests.dll
+Test run for /workspace/scratch/5c7ecb444134/feedback_revision/SmartX_Final_PoE/PROG7312_PART1_ST10443021/PROG7312_PART1_ST10443021.Tests/bin/Release/net10.0/PROG7312_PART1_ST10443021.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+Results File: /workspace/scratch/5c7ecb444134/feedback_revision/SmartX_Final_PoE/docs/evidence/tests.trx
+
+Passed!  - Failed:     0, Passed:    60, Skipped:     0, Total:    60, Duration: 1 s - PROG7312_PART1_ST10443021.Tests.dll (net10.0)

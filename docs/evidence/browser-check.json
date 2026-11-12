@@ -1,0 +1,14 @@
+{
+  "runAt": "2026-11-12T19:03:56.726Z",
+  "checks": [
+    "Saved undo snapshots visible",
+    "FIFO capacity and pause/resume visible",
+    "Undo action works",
+    "Partial MAC does not send 404 requests",
+    "Updated topology and history render",
+    "Desktop and mobile layout"
+  ],
+  "pageErrors": [],
+  "failedMeshResponses": [],
+  "horizontalOverflow": false
+}
