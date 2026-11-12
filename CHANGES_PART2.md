@@ -2,7 +2,7 @@
 
 Each row maps a point from the marking report to the fix.
 
-| Marking-report issue | Fix | Where |
+| Review issue | Fix | Where |
 |---|---|---|
 | API port mismatch (5247 vs 5080) | launchSettings now 5080; API URL overridable with `VITE_API_URL` | `Properties/launchSettings.json`, `src/api.js` |
 | No device simulator | External client POSTs telemetry over HTTP; also `/api/simulate/*` for load and faults | `simulator/device-simulator.mjs` |

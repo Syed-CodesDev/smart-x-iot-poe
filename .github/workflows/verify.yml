@@ -1,0 +1,31 @@
+# Restore/test and artifact pattern (GitHub, n.d.); see root REFERENCES.md.
+name: Verify Smart-X final PoE
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: '10.0.x'
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: PROG7312_PART1_ST10443021/frontend-smartx/package-lock.json
+      - name: Restore and test all backend structures
+        run: dotnet test PROG7312_PART1_ST10443021/PROG7312_PART1_ST10443021.Tests -c Release --logger trx --results-directory TestResults
+      - name: Compile dashboard and check hooks
+        working-directory: PROG7312_PART1_ST10443021/frontend-smartx
+        run: |
+          npm ci
+          npm run lint
+          npm run build
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: backend-test-results
+          path: TestResults

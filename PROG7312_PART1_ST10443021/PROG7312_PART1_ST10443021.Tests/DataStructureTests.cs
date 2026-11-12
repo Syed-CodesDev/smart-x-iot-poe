@@ -82,7 +82,7 @@ public class DataStructureTests
         Assert.Equal(DeviceStatus.Disconnected, reg.TryGet("M1")!.Status);
 
         Assert.True(reg.ReportReconnect("M1"));
-        Assert.Equal(DeviceStatus.Normal, reg.TryGet("M1")!.Status);   // marking-report fix
+        Assert.Equal(DeviceStatus.Normal, reg.TryGet("M1")!.Status);   // reconnect restores the status
     }
 
     [Fact]
@@ -165,7 +165,7 @@ public class DataStructureTests
         Assert.All(forecasts, f => Assert.Equal("B", f.TargetMac));
     }
 
-    // Step 5 regression tests: the "Prefill command" button only exists when the engine
+    // Regression tests: the "Prefill command" button only exists when the engine
     // returns a Command suggestion, so the demo must produce one every time it is pressed.
     private static TelemetryPipeline NewPipeline(DeviceRegistryService reg, ActionRecommendationEngine engine) => new(
         new TelemetryRingBuffer<TelemetryPacket<float>>(10), new TelemetryRingBuffer<TelemetryPacket<int>>(10),

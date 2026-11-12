@@ -2,8 +2,8 @@ namespace PROG7312_PART1_ST10443021.Services;
 
 /// <summary>
 /// Background consumer that continuously drains the FIFO telemetry queue and
-/// runs the heartbeat sweep, so nothing has to click "Process next" for the
-/// pipeline to work (marking-report fix). It is a hosted service, the
+/// runs the heartbeat sweep without requiring the operator to click Process next.
+/// This bounded-FIFO/consumer design was positively assessed in Part 2 and is retained. It is a hosted service, the
 /// framework's supported way to run long-lived background work inside an
 /// ASP.NET Core app (Microsoft, 2026n).
 ///

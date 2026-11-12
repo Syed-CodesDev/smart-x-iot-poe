@@ -32,7 +32,7 @@ public sealed class ConsumerControl
 }
 
 /// <summary>
-/// The single ingestion path for device telemetry (marking-report fix: in the
+/// The single ingestion path for device telemetry (in the
 /// original, POST /api/telemetry wrote straight to the ring buffers and never
 /// touched the Part 2 structures). Every packet that hits the API now flows:
 ///
@@ -55,7 +55,8 @@ public sealed class TelemetryPipeline(
     TelemetryMessageQueue<TelemetryIngestRequest> queue,
     CriticalAlertQueue alerts,
     DeviceRegistryService registry,
-    ActionRecommendationEngine engine)
+    ActionRecommendationEngine engine,
+    TelemetryHistoryService? history = null)
 {
     private long _ingested;
     private long _processed;
@@ -71,13 +72,27 @@ public sealed class TelemetryPipeline(
             return new IngestResult(false, "Rejected", queue.Count, "DeviceMacAddress and MetricName are required.");
         }
 
-        WriteRingBuffer(req);
-        Interlocked.Increment(ref _ingested);
+        bool valid = req.ValueType switch
+        {
+            TelemetryValueType.Float => req.FloatValue.HasValue && float.IsFinite(req.FloatValue.Value) && req.IntValue is null && req.BoolValue is null,
+            TelemetryValueType.Int => req.IntValue.HasValue && req.FloatValue is null && req.BoolValue is null,
+            TelemetryValueType.Bool => req.BoolValue.HasValue && req.FloatValue is null && req.IntValue is null,
+            _ => false
+        };
+        if (!valid)
+        {
+            Interlocked.Increment(ref _rejected);
+            return new(false, "Rejected", queue.Count, "Supply exactly one finite value matching ValueType.");
+        }
+        // Freeze the event timestamp before queueing, so backlog delay cannot rewrite history.
+        req = req with { TimestampUtc = req.TimestampUtc ?? DateTimeOffset.UtcNow };
 
         var classification = ReadingClassifier.Classify(req);
 
         if (classification.Status == DeviceStatus.Anomaly && classification.CriticalReason is not null)
         {
+            WriteRingBuffer(req);
+            Interlocked.Increment(ref _ingested);
             // Bypass: update the device now and put the alert on the priority queue.
             ApplyToRegistry(req, classification);
             Interlocked.Increment(ref _processed);
@@ -99,6 +114,8 @@ public sealed class TelemetryPipeline(
             return new IngestResult(false, "Rejected", queue.Count, "Telemetry queue is full; retry shortly.");
         }
 
+        WriteRingBuffer(req);
+        Interlocked.Increment(ref _ingested);
         return new IngestResult(true, "FifoQueue", queue.Count, "Queued for FIFO processing.");
     }
 
@@ -132,10 +149,13 @@ public sealed class TelemetryPipeline(
         queue.Count,
         alerts.Count);
 
-    private DeviceState ApplyToRegistry(TelemetryIngestRequest req, Classification c) =>
-        registry.RecordReading(
-            req.DeviceMacAddress, req.DeploymentLocation, req.Category,
+    private DeviceState ApplyToRegistry(TelemetryIngestRequest req, Classification c)
+    {
+        history?.Add(req.DeviceMacAddress, req.MetricName, c.ValueDisplay, c.NumericValue,
+            req.Unit ?? "", req.TimestampUtc ?? DateTimeOffset.UtcNow);
+        return registry.RecordReading(req.DeviceMacAddress, req.DeploymentLocation, req.Category,
             req.MetricName, req.Unit ?? "", c.ValueDisplay, c.NumericValue, c.Status);
+    }
 
     private void WriteRingBuffer(TelemetryIngestRequest req)
     {

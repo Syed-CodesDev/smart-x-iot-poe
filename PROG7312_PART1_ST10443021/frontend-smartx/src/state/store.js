@@ -3,7 +3,7 @@ import { useSyncExternalStore } from "react";
 // A tiny external store. State lives OUTSIDE React components, at module level,
 // so it survives route changes (components unmount, the store does not).
 // useSyncExternalStore is React's supported way to subscribe components to an
-// external store (Meta Platforms, 2026). Selected keys are mirrored into
+// external store (Meta Platforms, 2026a). Selected keys are mirrored into
 // sessionStorage so a browser refresh also keeps filters, forms and results;
 // every storage call is wrapped in try/catch because storage can be unavailable.
 export function createStore(storageKey, initial, persistKeys = []) {

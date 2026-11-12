@@ -2,6 +2,7 @@
 // Stack<OverrideCommand> together with a snapshot of the device's previous
 // override state. Undo pops the newest command and restores that snapshot, so
 // the "Overrides" chips on the device list really revert (LIFO).
+// LIFO collection semantics: Microsoft (2026g); see root REFERENCES.md.
 export default function CommandConsole({ deviceOptions, form, setForm, onIssue, onUndo, history, undoMessage }) {
     return (
         <div className="card" id="override-console">
@@ -37,6 +38,14 @@ export default function CommandConsole({ deviceOptions, form, setForm, onIssue, 
                     <div key={c.commandId} className={`history-item ${i === 0 ? "top-of-stack" : ""}`}>
                         {i === 0 && <span className="rec-badge">Next to undo</span>}
                         <div><strong>{c.type}</strong> → {c.deviceMacAddress} {c.parameter ? `(${c.parameter})` : ""}</div>
+                        <details style={{ marginTop: 8 }}>
+                            <summary>Undo snapshots ({c.snapshots?.length ?? 0} devices)</summary>
+                            {c.snapshots?.map(snapshot => (
+                                <div key={snapshot.macAddress} className="sub" style={{ padding: "6px 0", overflowWrap: "anywhere" }}>
+                                    <strong>{snapshot.macAddress}</strong>: {Object.entries(snapshot.overrides).map(([key, value]) => `${key}=${value}`).join(", ") || "No overrides before this command"}
+                                </div>
+                            ))}
+                        </details>
                         <div className="sub">{new Date(c.issuedUtc).toLocaleTimeString()} · now: {c.appliedStateDescription} · undo restores: {c.previousStateDescription}</div>
                     </div>
                 ))}

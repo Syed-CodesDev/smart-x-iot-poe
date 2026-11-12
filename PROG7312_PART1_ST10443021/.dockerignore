@@ -1,5 +1,6 @@
-bin
-obj
-**/wwwroot/uploads/*
-frontend-smartx
-simulator
+**/bin
+**/obj
+**/node_modules
+**/dist
+**/Data
+.git
