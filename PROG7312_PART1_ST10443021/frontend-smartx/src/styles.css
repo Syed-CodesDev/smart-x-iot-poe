@@ -358,7 +358,7 @@ button.link { width: auto; display: inline; margin: 0 0 0 8px; padding: 0; backg
 .history-item.rec-forecast { border-left-color: var(--warn); }
 .card button + .history-list, .card .row + button { margin-top: 10px; }
 
-/* ---- Step 5 / marking-report fixes ---- */
+/* ---- Banners and dashboard fixes ---- */
 .banner.good { border-color: var(--good); color: var(--good); }
 .card.flash { animation: card-flash 1.6s ease-out 1; }
 @keyframes card-flash {
