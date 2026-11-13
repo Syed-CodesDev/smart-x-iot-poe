@@ -1,0 +1,13 @@
+  Determining projects to restore...
+  Restored /workspace/scratch/ee4468d000cd/project/PROG7312 CODE/PROG7312_PART1_ST10443021/PROG7312_PART1_ST10443021.Tests/PROG7312_PART1_ST10443021.Tests.csproj (in 28.98 sec).
+  1 of 2 projects are up-to-date for restore.
+  PROG7312_PART1_ST10443021 -> /workspace/scratch/ee4468d000cd/project/PROG7312 CODE/PROG7312_PART1_ST10443021/PROG7312_PART1_ST10443021/bin/Release/net10.0/PROG7312_PART1_ST10443021.dll
+  PROG7312_PART1_ST10443021.Tests -> /workspace/scratch/ee4468d000cd/project/PROG7312 CODE/PROG7312_PART1_ST10443021/PROG7312_PART1_ST10443021.Tests/bin/Release/net10.0/PROG7312_PART1_ST10443021.Tests.dll
+Test run for /workspace/scratch/ee4468d000cd/project/PROG7312 CODE/PROG7312_PART1_ST10443021/PROG7312_PART1_ST10443021.Tests/bin/Release/net10.0/PROG7312_PART1_ST10443021.Tests.dll (.NETCoreApp,Version=v10.0)
+VSTest version 18.0.1 (x64)
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+Results File: /workspace/scratch/ee4468d000cd/project/PROG7312 CODE/docs/evidence/tests-current.trx
+
+Passed!  - Failed:     0, Passed:    60, Skipped:     0, Total:    60, Duration: 975 ms - PROG7312_PART1_ST10443021.Tests.dll (net10.0)

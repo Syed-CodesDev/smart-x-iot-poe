@@ -1,25 +1,17 @@
-8ed4add 2026-10-14 Fixed prefill, offline banner, filter persistence, attachments and timeline
-8688176 2026-10-13 Updated Package.json
-22e0e3d 2026-10-13 Merge branch 'main' into part2
-79c8d8d 2026-10-13 chore: include remaining Part 2 project files
-82a3582 2026-10-13 docs: document Part 2 changes and project run instructions
-ad46acb 2026-10-13 build(docker): update API, frontend and compose deployment files
-d7c2b71 2026-10-13 style: update Part 2 dashboard styling
-3e9f41a 2026-10-13 feat(command-stream): assemble command stream page
-1abe59f 2026-10-13 feat(command-stream): update command console and recommendations
-8549553 2026-10-13 feat(command-stream): update statistics and telemetry panels
-e5b63fe 2026-10-13 feat(charts): update telemetry timeline charts and thresholds
-dee253b 2026-10-13 feat(ingestion): update ingestion page and sensor components
-1573a3f 2026-10-13 feat(routing): update application routing and navigation
-4ddebec 2026-10-13 feat(frontend): update API client, stores and polling hooks
-d7c9912 2026-10-13 chore(frontend): update frontend scaffold and build configuration
-866cfec 2026-10-13 feat(simulator): update HTTP telemetry simulator
-89e4c55 2026-10-13 test: update data structure and service tests
-9b8047f 2026-10-13 feat(api): integrate Part 2 endpoints and simulation routes
-8840a6e 2026-10-13 feat(commands): update command issue and undo service
-5c691bb 2026-10-13 feat(pipeline): update telemetry pipeline and consumer
-cba187b 2026-10-13 feat(engine): update action recommendation engine
-f389eec 2026-10-13 feat(simulation): update simulated device fleet
-c0665a0 2026-10-13 feat(registry): update device registry and timeline tracking
-833e23f 2026-10-13 feat(classifier): update reading classification and safe bands
-dba4084 2026-10-13 feat(stack): add command history stack
+GIT HISTORY PROVENANCE
+
+The source archive does not contain a .git directory. The original Part 2 export is retained in git-history-part2.txt. The supplied github-commits.png shows the Part 3 merge and documentation commits on 12 November 2026.
+
+The following rows are a transcription of that screenshot, not a fresh git log export. Regenerate this file from the original repository with scripts/finalize-evidence.ps1 after committing the final revision.
+
+6962460 2026-11-12 Merge pull request #5 from EMGPPT/part3
+4dae855 2026-11-12 chore: add remaining project assets and static files
+fc0e34b 2026-11-12 docs: add final PoE PDF report
+425c907 2026-11-12 docs(evidence): add dashboard screenshots
+de5fa8f 2026-11-12 docs(evidence): add build, test, lint and benchmark logs
+1716ccd 2026-11-12 docs: add combined Harvard reference list
+0d510fa 2026-11-12 docs: add rubric mapping, demo script and validation record
+17bb9e5 2026-11-12 docs: add feedback update ledger and change logs
+59b272a 2026-11-12 docs: add technology recommendations and rationale
+2988330 2026-11-12 docs: add project completion report with challenges and learnings
+458fe39 2026-11-12 docs: add implementation report (AVL, graph, BFS/DFS, Prim, Dijkstra)

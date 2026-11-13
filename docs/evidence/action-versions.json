@@ -1,0 +1,29 @@
+{
+  "checkedAt": "2026-11-13T12:56:45.436872+00:00",
+  "results": [
+    {
+      "action": "actions/checkout@v6",
+      "url": "https://api.github.com/repos/actions/checkout/git/ref/tags/v6",
+      "resolved": true,
+      "sha": "d23441a48e516b6c34aea4fa41551a30e30af803"
+    },
+    {
+      "action": "actions/setup-dotnet@v6",
+      "url": "https://api.github.com/repos/actions/setup-dotnet/git/ref/tags/v6",
+      "resolved": true,
+      "sha": "0f4a354dd5547a28c70b7853dbd95d5b67886e73"
+    },
+    {
+      "action": "actions/setup-node@v6",
+      "url": "https://api.github.com/repos/actions/setup-node/git/ref/tags/v6",
+      "resolved": true,
+      "sha": "249970729cb0ef3589644e2896645e5dc5ba9c38"
+    },
+    {
+      "action": "actions/upload-artifact@v6",
+      "url": "https://api.github.com/repos/actions/upload-artifact/git/ref/tags/v6",
+      "resolved": true,
+      "sha": "b7c566a772e6b6bfb58ed0dc250532a479d7789f"
+    }
+  ]
+}

@@ -23,8 +23,8 @@ public sealed record MeshDashboard(IReadOnlyList<MeshNode> Nodes, IReadOnlyList<
 /// the next snapshot.
 ///
 /// ESP-WIFI-MESH motivates the self-healing behaviour, but this is an
-/// algorithm simulation, not firmware and not an implementation of Zigbee or
-/// Thread (Espressif Systems, n.d.a).
+/// algorithm simulation, not firmware (Espressif Systems, n.d.a). Zigbee and
+/// Thread use different stacks (Silicon Labs, n.d.; OpenThread, n.d.).
 /// </summary>
 public sealed class MeshService(DeviceRegistryService registry, TelemetryHistoryService history)
 {

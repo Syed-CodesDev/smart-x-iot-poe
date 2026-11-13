@@ -75,7 +75,7 @@ docker compose --profile simulator up --build
 docker compose down
 ```
 
-API: port 5080. Dashboard: port 5500. The simulator's API_URL uses the Compose service name; the browser's VITE_API_URL uses localhost. Uploaded bytes are held outside the web root in `/app/Data/uploads` through the named `smartx-uploads` volume. Docker source/configuration is included; container execution was not available during this verification run. The native .NET/npm path was executed.
+API: port 5080. Dashboard: port 5500. The simulator's API_URL uses the Compose service name; the browser's VITE_API_URL uses localhost. Uploaded bytes are held outside the web root in `/app/Data/uploads` through the named `smartx-uploads` volume. Docker source/configuration was reviewed on 13 November 2026. This environment has no Docker CLI or daemon, so container start-up remains unverified. The native backend tests, HTTP smoke checks and frontend lint/build passed. Run the Compose commands above in Docker Desktop before submission and retain the resulting log and screenshot.
 
 ## Configuration
 
@@ -171,7 +171,7 @@ The excerpts focus on the relevant operations; see the full methods for cursor c
 | `PROG7312_PART1_ST10443021/simulator/device-simulator.mjs` | Existing external HTTP device fleet |
 | `scripts/api-smoke.mjs`, `scripts/Benchmarks/` | Reproducible API checks and scaling measurements |
 | `.github/workflows/verify.yml` | Backend tests, client lint/build and test-result upload |
-| `docs/` | Implementation, completion, recommendations, feedback ledger, rubric, demo and PDF report |
+| `docs/` | Preserved Markdown reports, evidence and final PDF report |
 | `docs/evidence/` | Actual test results, API checks, benchmark JSON and source Git history extract |
 
 The original Part 1 project names are retained to preserve namespaces and project references. They do not restrict the application to Part 1 functionality.
@@ -195,10 +195,10 @@ Use a fresh API process before the smoke script: it intentionally seeds data and
 
 ```bash
 node scripts/api-smoke.mjs
-dotnet run -c Release --project scripts/Benchmarks
+dotnet run -c Release --project scripts/Benchmarks -- docs/evidence/benchmarks.json
 ```
 
-The evidence folder records actual checks and host-specific measurements. The benchmark uses deterministic data; timing depends on JIT, hardware and process load. Read `docs/VALIDATION.md` for the exact verification scope and limitations. The GitHub Actions workflow runs these checks on every push (GitHub, n.d.).
+The evidence folder records actual checks and host-specific measurements. The benchmark uses deterministic data; timing depends on JIT, hardware and process load. Read `FINAL_VALIDATION.md` for the latest verification scope and limitations; the six existing Markdown reports in docs/ are preserved as earlier records. The GitHub Actions workflow runs these checks on every push (GitHub, n.d.).
 
 ## Troubleshooting
 
@@ -217,13 +217,13 @@ The evidence folder records actual checks and host-specific measurements. The be
 
 ## Assessment documents and submission
 
-Read `docs/RUBRIC_MAPPING.md` for implementation evidence; `docs/IMPLEMENTATION_REPORT.md`, `docs/PROJECT_COMPLETION_REPORT.md` and `docs/TECHNOLOGY_RECOMMENDATIONS.md` provide the reports. `docs/FEEDBACK_UPDATES.md` separates inherited Part 2 fixes from final PoE work and records the exact Part 1/Part 2 feedback provided on 12 November 2026. `docs/DEMO_SCRIPT.md` gives the recording sequence.
+Read `docs/RUBRIC_MAPPING.md` for implementation evidence; `docs/IMPLEMENTATION_REPORT.md`, `docs/PROJECT_COMPLETION_REPORT.md` and `docs/TECHNOLOGY_RECOMMENDATIONS.md` provide the reports. `docs/FEEDBACK_UPDATES.md` separates inherited Part 2 fixes from final PoE work and records the exact Part 1/Part 2 feedback provided on 12 November 2026. The recording sequence is in `DEMO_SCRIPT.md` at the project root.
 
-The repository is `https://github.com/EMGPPT/prog7312-2026-poe-st10443021`. `docs/evidence/git-history.txt` is an extract of its commit history from Part 2.
+The repository is `https://github.com/EMGPPT/prog7312-2026-poe-st10443021`. `docs/evidence/git-history.txt` records the provenance of the supplied Git screenshots and original Part 2 history. The archive contains no `.git` metadata; run `scripts/finalize-evidence.ps1` in your original clone after committing this revision to export the authoritative complete log.
 
 ## Demo video
 
-YouTube demonstration: _add the link here after uploading_ (recording sequence in `docs/DEMO_SCRIPT.md`).
+YouTube demonstration: **Pending recording and upload by the student.** The video is intentionally excluded from this revision. After uploading, add the URL here and to the report, then regenerate the evidence checksums. Recording sequence: `DEMO_SCRIPT.md`.
 
 ## Scope and references
 
@@ -236,3 +236,13 @@ Code comments use IIE Harvard in-text citations where externally sourced algorit
 Part 1 received **"No Feedback"**. Part 2 praised the purposeful data structures on real request paths, true Stack undo with per-device snapshots and a bounded FIFO feeding a background consumer. I kept those behaviours and made them easier to inspect (IIE, 2026).
 
 The command history now expands to show each saved device state that Undo restores. The FIFO panel shows its bounded capacity and running/paused consumer state. Five additional tests check independent prior states, LIFO restoration, unaffected devices, rejected commands and automatic hosted processing. See docs/FEEDBACK_UPDATES.md for the exact feedback and response; collection/hosting references are in REFERENCES.md (Microsoft, 2026k; Microsoft, 2026n; Microsoft, 2026g).
+
+## Final verification on 13 November 2026
+
+The current run passed 60 xUnit tests, 12 grouped HTTP checks, frontend lint and the production build. The test total is 34 tests before this revision, plus 21 algorithm tests, plus 5 feedback tests; only 14 are Part 2 cases. Fresh logs use `*-current.*` filenames. The benchmark JSON now includes all three graph sizes, CPU, OS-visible RAM, OS and runtime. It writes a complete temporary JSON file, parses it, then replaces the destination (Microsoft, 2026t; Microsoft, 2026u). AVL query timings average 1,000 queries within one invocation; heap/graph timings are single measurements.
+
+Local checks used Debian GNU/Linux 13, .NET SDK 10.0.100/runtime 10.0.0 and Node 24.22.1. CI and Docker configure Node 22; the supplied CI screenshot shows all four `@v6` action steps succeeded, and their tags were independently resolved. The supplied Windows PowerShell capture shows 60 tests passed on runtime 10.0.12; a Visual Studio IDE run is not claimed.
+
+The authoritative report is [docs/SmartX_Final_PoE_Report.pdf](docs/SmartX_Final_PoE_Report.pdf), with an editable Word copy beside it. The six earlier `docs/*.md` reports remain byte-for-byte unchanged, so their historical test-count wording and PDF path are superseded by this report and [FINAL_VALIDATION.md](FINAL_VALIDATION.md). The rubric is mapped in section 14 of the PDF.
+
+The IIE responsible-AI guidance requires disclosure of relevant assistance (IIE, 2025b). The report annexure records assistance used for this revision; the student must review it, add any earlier uses and retain the conversation link or labelled chat captures.

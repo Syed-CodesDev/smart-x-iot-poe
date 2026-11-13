@@ -1,0 +1,62 @@
+{
+  "runAt": "2026-11-13T13:03:31.919Z",
+  "node": "v24.22.1",
+  "api": "http://127.0.0.1:5080",
+  "checks": [
+    {
+      "name": "All three pillars active",
+      "result": "PASS"
+    },
+    {
+      "name": "100-node graph, 25000 histories, connected MST",
+      "result": "PASS"
+    },
+    {
+      "name": "Failed relay excluded; alternate route remains",
+      "result": "PASS"
+    },
+    {
+      "name": "Restoration recovers original least-cost route",
+      "result": "PASS"
+    },
+    {
+      "name": "2000-sensor load and routing",
+      "result": "PASS"
+    },
+    {
+      "name": "Part 1 sensor automatically visible; link makes it reachable",
+      "result": "PASS"
+    },
+    {
+      "name": "DFS single-point-of-failure analysis flags the gateway that is the only link to a leaf sensor",
+      "result": "PASS"
+    },
+    {
+      "name": "Live FIFO integrates with AVL; duplicate timestamp cursor pages preserve all 205 records",
+      "result": "PASS"
+    },
+    {
+      "name": "Invalid values, ranges, links, oversized seed and unknown source rejected",
+      "result": "PASS"
+    },
+    {
+      "name": "Part 2 outage/reconnect reflected in Part 3",
+      "result": "PASS"
+    },
+    {
+      "name": "Part 2 override and undo still work",
+      "result": "PASS"
+    },
+    {
+      "name": "Gateway failure blocks delivery without adding a phantom device; restore recovers",
+      "result": "PASS"
+    }
+  ],
+  "largeGraph": {
+    "nodes": 2001,
+    "links": 4008,
+    "mstCost": 2598.399999999986,
+    "computeMs": 28.7692
+  },
+  "note": "Seed is additive; clean restart required before reproducing exact totals."
+}

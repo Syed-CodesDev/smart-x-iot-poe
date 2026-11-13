@@ -1,7 +1,12 @@
 {
-  "runAt": "2026-11-12T07:49:42.9171722+00:00",
-  "runtime": "10.0.15",
-  "os": "Unix 6.18.44.378",
+  "runAt": "2026-11-13T12:55:10.1852005+00:00",
+  "runtime": "10.0.0",
+  "os": "Debian GNU/Linux 13 (trixie)",
+  "architecture": "X64",
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "logicalProcessors": 9,
+  "visibleMemoryBytes": 10451427328,
+  "gcAvailableMemoryBytes": 10451427328,
   "trees": [
     {
       "entries": 1000,
@@ -9,7 +14,7 @@
       "balanced": true,
       "returned": 10,
       "visited": 17,
-      "meanQueryMicroseconds": 0.7895
+      "meanQueryMicroseconds": 0.7924
     },
     {
       "entries": 10000,
@@ -17,7 +22,7 @@
       "balanced": true,
       "returned": 10,
       "visited": 21,
-      "meanQueryMicroseconds": 0.4878
+      "meanQueryMicroseconds": 0.3196
     },
     {
       "entries": 100000,
@@ -25,26 +30,26 @@
       "balanced": true,
       "returned": 10,
       "visited": 24,
-      "meanQueryMicroseconds": 0.4522
+      "meanQueryMicroseconds": 0.3876
     }
   ],
   "heaps": [
     {
       "entries": 10000,
-      "customHeapMs": 5.8362,
-      "frameworkPriorityQueueMs": 6.1289,
+      "customHeapMs": 5.8044,
+      "frameworkPriorityQueueMs": 6.875,
       "sameResult": true
     },
     {
       "entries": 100000,
-      "customHeapMs": 59.5996,
-      "frameworkPriorityQueueMs": 62.4904,
+      "customHeapMs": 60.4036,
+      "frameworkPriorityQueueMs": 72.925,
       "sameResult": true
     },
     {
       "entries": 500000,
-      "customHeapMs": 380.7286,
-      "frameworkPriorityQueueMs": 359.1526,
+      "customHeapMs": 123.9952,
+      "frameworkPriorityQueueMs": 70.7033,
       "sameResult": true
     }
   ],
@@ -56,8 +61,8 @@
       "mstEdges": 100,
       "components": 1,
       "criticalRelays": 0,
-      "computeMs": 12.3841,
-      "seedMs": 30.1887
+      "computeMs": 12.1828,
+      "seedMs": 39.4505
     },
     {
       "sensorNodes": 1000,
@@ -66,10 +71,19 @@
       "mstEdges": 1000,
       "components": 1,
       "criticalRelays": 0,
-      "computeMs": 3.5956,
-      "seedMs": 33.624
+      "computeMs": 5.0248,
+      "seedMs": 48.3005
     },
     {
       "sensorNodes": 2000,
       "vertices": 2001,
-      "edges": 40
+      "edges": 4003,
+      "mstEdges": 2000,
+      "components": 1,
+      "criticalRelays": 0,
+      "computeMs": 37.853,
+      "seedMs": 154.2438
+    }
+  ],
+  "note": "One process invocation. Each heap/graph row is a single measurement; each AVL row averages 1,000 queries in that invocation. No repeat-run statistics or production SLA. Memory is the OS-visible host figure, not a guaranteed process allocation."
+}

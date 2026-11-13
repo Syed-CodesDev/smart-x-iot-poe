@@ -1,0 +1,26 @@
+{
+  "tests": 60,
+  "failed": 0,
+  "httpChecks": 12,
+  "frontendLint": "passed",
+  "frontendBuild": "passed",
+  "benchmarkJson": "valid",
+  "graphRows": 3,
+  "protectedMarkdownFiles": 6,
+  "video": "pending",
+  "docker": "not available in verification environment",
+  "gitPush": "requires original authenticated clone",
+  "browser": {
+    "runAt": "2026-11-13T13:03:41.431Z",
+    "pageErrors": [],
+    "overflowDesktop": false,
+    "overflowMobile": false,
+    "gatewayExplanationVisible": true,
+    "historyQueried": true,
+    "topologyCaptured": true,
+    "viewportMobile": 390
+  },
+  "reportPages": 40,
+  "reportFigures": 13,
+  "reportTables": 15
+}
