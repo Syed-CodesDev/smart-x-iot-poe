@@ -32,8 +32,6 @@ Hopcroft, J. and Tarjan, R., 1973. Algorithm 447: efficient algorithms for graph
 
 IIE, 2025a. *Harvard Anglia Style Reference Guide Adapted for The IIE*. [pdf] Available at: https://irp.cdn-website.com/271d35b6/files/uploaded/The_IIE_Harvard_Anglia_Style_Reference_Guide_2025.pdf [Accessed 13 November 2026].
 
-IIE, 2025b. *Guidelines for Responsible AI Use at The IIE*. [pdf] Available at: https://irp.cdn-website.com/271d35b6/files/uploaded/Guidelines_for_Responsible_AI_Use_at_The_IIE.pdf [Accessed 13 November 2026].
-
 IIE, 2026. *PROG7312 Part 1 and Part 2 lecturer feedback*. Unpublished assessment feedback. Pretoria: The Independent Institute of Education, 12 November 2026.
 
 InfluxData, n.d. *InfluxDB OSS v1 documentation*. [online] Available at: https://docs.influxdata.com/influxdb/v1/ [Accessed 13 November 2026].
@@ -101,8 +99,6 @@ MQTTnet, n.d. *MQTTnet: a high performance .NET library for MQTT based communica
 NIST, n.d. *AVL tree*. Dictionary of Algorithms and Data Structures. [online] Available at: https://xlinux.nist.gov/dads/HTML/avltree.html [Accessed 11 November 2026].
 
 OASIS, 2019. *MQTT Version 5.0*. OASIS Standard, 7 March 2019. [online] Available at: https://docs.oasis-open.org/mqtt/mqtt/v5.0/mqtt-v5.0.html [Accessed 8 October 2026].
-
-OpenAI, 2026. *ChatGPT*. [Generative AI assistant] Available at: https://chatgpt.com/ [Accessed 13 November 2026].
 
 OpenTelemetry, n.d. *Instrumentation: .NET*. [online] Available at: https://opentelemetry.io/docs/languages/dotnet/instrumentation/ [Accessed 11 November 2026].
 
