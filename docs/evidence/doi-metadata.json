@@ -1,0 +1,392 @@
+[
+  {
+    "DOI": "10.1080/10447318.2021.1990517",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "DOI": "10.1080/12460125.2025.2593245",
+    "title": [
+      "Advanced analytics in real-time operational dashboards in smart manufacturing: effects on users\u2019 cognitive load and task load"
+    ],
+    "author": [
+      {
+        "ORCID": "https://orcid.org/0009-0004-6058-1342",
+        "authenticated-orcid": false,
+        "given": "Philip",
+        "family": "Stahmann",
+        "sequence": "first",
+        "affiliation": [
+          {
+            "name": "TU Dortmund University",
+            "place": [
+              "Dortmund, Germany"
+            ]
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-9690-3743",
+        "authenticated-orcid": false,
+        "given": "Alena",
+        "family": "Rodda",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Osnabr\u00fcck University of Applied Science",
+            "place": [
+              "Osnabr\u00fcck, Germany"
+            ]
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0009-0002-9525-6561",
+        "authenticated-orcid": false,
+        "given": "Maximilian",
+        "family": "Nebel",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "TU Dortmund University",
+            "place": [
+              "Dortmund, Germany"
+            ]
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0009-0009-6104-1512",
+        "authenticated-orcid": false,
+        "given": "Alexander",
+        "family": "van der Staay",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "TU Dortmund University",
+            "place": [
+              "Dortmund, Germany"
+            ]
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-8050-123X",
+        "authenticated-orcid": false,
+        "given": "Christian",
+        "family": "Janiesch",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "TU Dortmund University",
+            "place": [
+              "Dortmund, Germany"
+            ]
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0003-3870-6642",
+        "authenticated-orcid": false,
+        "given": "Frank",
+        "family": "Teuteberg",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Osnabr\u00fcck University",
+            "place": [
+              "Osnabr\u00fcck, Germany"
+            ]
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "published": {
+      "date-parts": [
+        [
+          2025,
+          1,
+          2
+        ]
+      ]
+    },
+    "container-title": [
+      "Journal of Decision Systems"
+    ],
+    "volume": "34",
+    "issue": "1",
+    "page": null,
+    "article-number": "2593245"
+  },
+  {
+    "DOI": "10.1145/3723158",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "DOI": "10.1016/j.applthermaleng.2025.125598",
+    "title": [
+      "User engagement for thermal energy-efficient behavior in office buildings using dashboards and gamification"
+    ],
+    "author": [
+      {
+        "ORCID": "https://orcid.org/0000-0001-5287-1105",
+        "authenticated-orcid": false,
+        "given": "Eziama",
+        "family": "Ubachukwu",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0009-0000-2264-9810",
+        "authenticated-orcid": false,
+        "given": "Jana",
+        "family": "Pick",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Lea",
+        "family": "Riebesel",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0009-0006-9973-331X",
+        "authenticated-orcid": false,
+        "given": "Paul",
+        "family": "Lieberenz",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Philipp",
+        "family": "Althaus",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Andr\u00e9",
+        "family": "Xhonneux",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Dirk",
+        "family": "M\u00fcller",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "published": {
+      "date-parts": [
+        [
+          2025,
+          5
+        ]
+      ]
+    },
+    "container-title": [
+      "Applied Thermal Engineering"
+    ],
+    "volume": "266",
+    "issue": null,
+    "page": "125598",
+    "article-number": "125598"
+  },
+  {
+    "DOI": "10.1016/j.visinf.2024.04.001",
+    "title": [
+      "VisCI: A visualization framework for anomaly detection and interactive optimization of composite index"
+    ],
+    "author": [
+      {
+        "given": "Zhiguang",
+        "family": "Zhou",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Yize",
+        "family": "Li",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Yuna",
+        "family": "Ni",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Weiwen",
+        "family": "Xu",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Guoting",
+        "family": "Hu",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Ying",
+        "family": "Lai",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Peixiong",
+        "family": "Chen",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Weihua",
+        "family": "Su",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "published": {
+      "date-parts": [
+        [
+          2024,
+          6
+        ]
+      ]
+    },
+    "container-title": [
+      "Visual Informatics"
+    ],
+    "volume": "8",
+    "issue": "2",
+    "page": "1-12",
+    "article-number": null
+  }
+]

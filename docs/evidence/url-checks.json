@@ -1,0 +1,357 @@
+{
+  "checkedAt": "2026-11-13T12:55:42.990771+00:00",
+  "method": "HTTP GET with redirects; connectivity only, not validation of source claims",
+  "results": [
+    {
+      "url": "https://algs4.cs.princeton.edu/43mst/",
+      "status": 200,
+      "finalUrl": "https://algs4.cs.princeton.edu/43mst/",
+      "ok": true
+    },
+    {
+      "url": "https://algs4.cs.princeton.edu/44sp/",
+      "status": 200,
+      "finalUrl": "https://algs4.cs.princeton.edu/44sp/",
+      "ok": true
+    },
+    {
+      "url": "https://azure.microsoft.com/en-us/pricing/details/iot-operations/",
+      "status": 200,
+      "finalUrl": "https://azure.microsoft.com/en-us/pricing/details/iot-operations/",
+      "ok": true
+    },
+    {
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API",
+      "status": 200,
+      "finalUrl": "https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API",
+      "ok": true
+    },
+    {
+      "url": "https://developer.mozilla.org/en-US/docs/Web/SVG",
+      "status": 200,
+      "finalUrl": "https://developer.mozilla.org/en-US/docs/Web/SVG",
+      "ok": true
+    },
+    {
+      "url": "https://docs.docker.com/compose/",
+      "status": 200,
+      "finalUrl": "https://docs.docker.com/compose/",
+      "ok": true
+    },
+    {
+      "url": "https://docs.espressif.com/projects/esp-idf/en/latest/esp32/api-reference/protocols/mqtt.html",
+      "status": 200,
+      "finalUrl": "https://docs.espressif.com/projects/esp-idf/en/latest/esp32/api-reference/protocols/mqtt.html",
+      "ok": true
+    },
+    {
+      "url": "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/esp-wifi-mesh.html",
+      "status": 200,
+      "finalUrl": "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/esp-wifi-mesh.html",
+      "ok": true
+    },
+    {
+      "url": "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/network/esp_now.html",
+      "status": 200,
+      "finalUrl": "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/network/esp_now.html",
+      "ok": true
+    },
+    {
+      "url": "https://docs.github.com/en/actions/tutorials/build-and-test-code/net",
+      "status": 200,
+      "finalUrl": "https://docs.github.com/en/actions/tutorials/build-and-test-code/net",
+      "ok": true
+    },
+    {
+      "url": "https://docs.influxdata.com/influxdb/v1/",
+      "status": 200,
+      "finalUrl": "https://docs.influxdata.com/influxdb/v1/",
+      "ok": true
+    },
+    {
+      "url": "https://docs.oasis-open.org/mqtt/mqtt/v5.0/mqtt-v5.0.html",
+      "status": 200,
+      "finalUrl": "https://docs.oasis-open.org/mqtt/mqtt/v5.0/mqtt-v5.0.html",
+      "ok": true
+    },
+    {
+      "url": "https://docs.silabs.com/zigbee/8.2.2/zigbee-fundamentals/01-overview",
+      "status": 200,
+      "finalUrl": "https://docs.silabs.com/zigbee/8.2.2/zigbee-fundamentals/01-overview",
+      "ok": true
+    },
+    {
+      "url": "https://doi.org/10.1016/j.applthermaleng.2025.125598",
+      "status": 200,
+      "finalUrl": "https://linkinghub.elsevier.com/retrieve/pii/S1359431125001899",
+      "ok": true
+    },
+    {
+      "url": "https://doi.org/10.1016/j.visinf.2024.04.001",
+      "status": 200,
+      "finalUrl": "https://linkinghub.elsevier.com/retrieve/pii/S2468502X24000147",
+      "ok": true
+    },
+    {
+      "url": "https://doi.org/10.1080/10447318.2021.1990517",
+      "ok": false,
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "url": "https://doi.org/10.1080/12460125.2025.2593245",
+      "ok": false,
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "url": "https://doi.org/10.1145/3723158",
+      "ok": false,
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "url": "https://github.com/dotnet/MQTTnet",
+      "status": 200,
+      "finalUrl": "https://github.com/dotnet/MQTTnet",
+      "ok": true
+    },
+    {
+      "url": "https://github.com/timescale/timescaledb",
+      "status": 200,
+      "finalUrl": "https://github.com/timescale/timescaledb",
+      "ok": true
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/aspnet/core/fundamentals/host/hosted-services",
+      "status": 200,
+      "finalUrl": "https://learn.microsoft.com/en-us/aspnet/core/fundamentals/host/hosted-services?view=aspnetcore-10.0",
+      "ok": true
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/aspnet/core/fundamentals/minimal-apis",
+      "status": 200,
+      "finalUrl": "https://learn.microsoft.com/en-us/aspnet/core/fundamentals/minimal-apis?view=aspnetcore-10.0",
+      "ok": true
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/aspnet/core/mvc/models/file-uploads",
+      "status": 200,
+      "finalUrl": "https://learn.microsoft.com/en-us/aspnet/core/mvc/models/file-uploads?view=aspnetcore-10.0",
+      "ok": true
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/iot-operations/overview-iot-operations",
+      "status": 200,
+      "finalUrl": "https://learn.microsoft.com/en-us/azure/iot-operations/overview-iot-operations",
+      "ok": true
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.dictionary-2",
+      "status": 200,
+      "finalUrl": "https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.dictionary-2?view=net-11.0",
+      "ok": true
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.hashset-1",
+      "status": 200,
+      "finalUrl": "https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.hashset-1?view=net-11.0",
+      "ok": true
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.priorityqueue-2",
+      "status": 200,
+      "finalUrl": "https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.priorityqueue-2?view=net-11.0",
+      "ok": true
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.queue-1",
+      "status": 200,
+      "finalUrl": "https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.queue-1?view=net-11.0",
+      "ok": true
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.sorteddictionary-2",
+      "status": 200,
+      "finalUrl": "https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.sorteddictionary-2?view=net-11.0",
+      "ok": true
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.stack-1",
+      "status": 200,
+      "finalUrl": "https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.stack-1?view=net-11.0",
+      "ok": true
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/dotnet/api/system.security.cryptography.aes",
+      "status": 200,
+      "finalUrl": "https://learn.microsoft.com/en-us/dotnet/api/system.security.cryptography.aes?view=net-11.0",
+      "ok": true
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/dotnet/api/system.threading.interlocked",
+      "status": 200,
+      "finalUrl": "https://learn.microsoft.com/en-us/dotnet/api/system.threading.interlocked?view=net-11.0",
+      "ok": true
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/dotnet/core/extensions/channels",
+      "status": 200,
+      "finalUrl": "https://learn.microsoft.com/en-us/dotnet/core/extensions/channels",
+      "ok": true
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/types/generics",
+      "status": 200,
+      "finalUrl": "https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/types/generics",
+      "ok": true
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/operators/operator-overloading",
+      "status": 200,
+      "finalUrl": "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/operators/operator-overloading",
+      "ok": true
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/statements/lock",
+      "status": 200,
+      "finalUrl": "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/statements/lock",
+      "ok": true
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/dotnet/csharp/programming-guide/arrays/jagged-arrays",
+      "status": 200,
+      "finalUrl": "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/arrays#jagged-arrays",
+      "ok": true
+    },
+    {
+      "url": "https://opentelemetry.io/docs/languages/dotnet/instrumentation/",
+      "status": 200,
+      "finalUrl": "https://opentelemetry.io/docs/languages/dotnet/instrumentation/",
+      "ok": true
+    },
+    {
+      "url": "https://openthread.io/guides/thread-primer",
+      "status": 200,
+      "finalUrl": "https://openthread.io/guides/thread-primer",
+      "ok": true
+    },
+    {
+      "url": "https://react.dev/reference/react/useEffect",
+      "status": 200,
+      "finalUrl": "https://react.dev/reference/react/useEffect",
+      "ok": true
+    },
+    {
+      "url": "https://react.dev/reference/react/useSyncExternalStore",
+      "status": 200,
+      "finalUrl": "https://react.dev/reference/react/useSyncExternalStore",
+      "ok": true
+    },
+    {
+      "url": "https://reactrouter.com/",
+      "status": 200,
+      "finalUrl": "https://reactrouter.com/",
+      "ok": true
+    },
+    {
+      "url": "https://vite.dev/guide/env-and-mode",
+      "status": 200,
+      "finalUrl": "https://vite.dev/guide/env-and-mode",
+      "ok": true
+    },
+    {
+      "url": "https://web.stanford.edu/~jurafsky/slp3/",
+      "status": 200,
+      "finalUrl": "https://web.stanford.edu/~jurafsky/slp3/",
+      "ok": true
+    },
+    {
+      "url": "https://www.baeldung.com/cs/circular-buffer",
+      "status": 200,
+      "finalUrl": "https://www.baeldung.com/cs/circular-buffer",
+      "ok": true
+    },
+    {
+      "url": "https://www.geeksforgeeks.org/c-sharp/recursion-in-c-sharp/",
+      "status": 200,
+      "finalUrl": "https://www.geeksforgeeks.org/c-sharp/recursion-in-c-sharp/",
+      "ok": true
+    },
+    {
+      "url": "https://www.home-assistant.io/integrations/mqtt/",
+      "status": 200,
+      "finalUrl": "https://www.home-assistant.io/integrations/mqtt/",
+      "ok": true
+    },
+    {
+      "url": "https://www.postgresql.org/docs/current/ddl-partitioning.html",
+      "status": 200,
+      "finalUrl": "https://www.postgresql.org/docs/current/ddl-partitioning.html",
+      "ok": true
+    },
+    {
+      "url": "https://www.rfc-editor.org/rfc/rfc7252",
+      "status": 200,
+      "finalUrl": "https://www.rfc-editor.org/info/rfc7252/",
+      "ok": true
+    },
+    {
+      "url": "https://xlinux.nist.gov/dads/HTML/avltree.html",
+      "status": 200,
+      "finalUrl": "https://xlinux.nist.gov/dads/HTML/avltree.html",
+      "ok": true
+    },
+    {
+      "url": "https://xunit.net/docs/getting-started/v2/getting-started",
+      "status": 200,
+      "finalUrl": "https://xunit.net/docs/getting-started/v2/getting-started",
+      "ok": true
+    },
+    {
+      "url": "https://docs.github.com/en/enterprise-cloud%40latest/actions/tutorials/build-and-test-code/net",
+      "status": 200,
+      "finalUrl": "https://docs.github.com/en/enterprise-cloud@latest/actions/tutorials/build-and-test-code/net",
+      "ok": true
+    },
+    {
+      "url": "https://iielibraryconnect.iie.ac.za/e-shelf/referencing-and-plagiarism",
+      "status": 200,
+      "finalUrl": "https://iielibraryconnect.iie.ac.za/e-shelf/referencing-and-plagiarism",
+      "ok": true
+    },
+    {
+      "url": "https://irp.cdn-website.com/271d35b6/files/uploaded/The_IIE_Harvard_Anglia_Style_Reference_Guide_2025.pdf",
+      "status": 200,
+      "finalUrl": "https://irp.cdn-website.com/271d35b6/files/uploaded/The_IIE_Harvard_Anglia_Style_Reference_Guide_2025.pdf",
+      "ok": true
+    },
+    {
+      "url": "https://irp.cdn-website.com/271d35b6/files/uploaded/Guidelines_for_Responsible_AI_Use_at_The_IIE.pdf",
+      "status": 200,
+      "finalUrl": "https://irp.cdn-website.com/271d35b6/files/uploaded/Guidelines_for_Responsible_AI_Use_at_The_IIE.pdf",
+      "ok": true
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/dotnet/api/system.io.file.move?view=net-10.0",
+      "status": 200,
+      "finalUrl": "https://learn.microsoft.com/en-us/dotnet/api/system.io.file.move?view=net-10.0",
+      "ok": true
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/dotnet/standard/serialization/system-text-json/overview",
+      "status": 200,
+      "finalUrl": "https://learn.microsoft.com/en-us/dotnet/standard/serialization/system-text-json/overview",
+      "ok": true
+    },
+    {
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number/MAX_SAFE_INTEGER",
+      "status": 200,
+      "finalUrl": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number/MAX_SAFE_INTEGER",
+      "ok": true
+    },
+    {
+      "url": "https://chatgpt.com/",
+      "status": 200,
+      "finalUrl": "https://chatgpt.com/",
+      "ok": true
+    }
+  ]
+}
