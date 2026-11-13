@@ -492,7 +492,7 @@ Part 1 and Part 2 history is retained, and the final PoE work is developed on th
 
 ## 17. Demo video
 
-YouTube demonstration: _link to be added after upload_.
+YouTube demonstration: <https://youtu.be/8-cPJuJjQRc>
 
 ---
 
